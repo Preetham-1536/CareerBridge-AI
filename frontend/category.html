@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Category | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-category">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="cb-category-wrap">
+        <div id="categoryBreadcrumb"></div>
+        <section id="categoryHero" class="cb-category-hero"></section>
+        <section id="categoryContext" class="cb-category-context" style="display:none;"></section>
+        <section id="categoryGroups" aria-label="Category tools"></section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Don't Just Find a Job. Build Your Career.</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const icon = (name, size) => (window.CareerBridgeIcons ? window.CareerBridgeIcons.get(name, size) : "");
+            const params = new URLSearchParams(window.location.search);
+            const catId = params.get("cat") || "career-intelligence";
+            const ia = window.CareerBridgeIA;
+            const cat = ia.CATEGORIES[catId] || ia.CATEGORIES["career-intelligence"];
+
+            document.title = cat.name + " | Career Bridge";
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.mountPageNav("#categoryBreadcrumb", [
+                    { label: "Dashboard", href: "index.html" },
+                    { label: cat.name }
+                ]);
+            } else {
+                document.getElementById("categoryBreadcrumb").innerHTML = ia.renderBreadcrumb([
+                    { label: "Dashboard", href: "index.html" },
+                    { label: cat.name }
+                ]);
+            }
+            document.getElementById("categoryHero").innerHTML = `
+                <h1>${esc(cat.name)}</h1>
+                <p>${esc(cat.shortDesc)}</p>
+            `;
+
+            document.getElementById("categoryGroups").innerHTML = cat.groups.map(function (group) {
+                return `
+                    <div class="cb-feature-group">
+                        <h2 class="cb-feature-group-title">${esc(group.title)}</h2>
+                        <div class="cb-feature-list">
+                            ${group.items.map(function (item) {
+                                return `
+                                    <a href="${esc(item.href)}" class="cb-feature-entry">
+                                        <div class="cb-feature-entry-main">
+                                            <span class="cb-feature-entry-icon" aria-hidden="true">${icon(item.icon, 18)}</span>
+                                            <div>
+                                                <h3>${esc(item.title)}</h3>
+                                                <p>${esc(item.desc)}</p>
+                                            </div>
+                                        </div>
+                                        <span class="cb-cat-arrow" aria-hidden="true">${icon("arrowRight", 16)}</span>
+                                    </a>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Category-specific concise context ONLY (no cross-category mixing)
+            try {
+                const res = await (window.cbApiFetch ? window.cbApiFetch("/api/dashboard") : fetch("/api/dashboard"));
+                const json = await res.json();
+                if (!res.ok || !json.success || !json.data) return;
+                const d = json.data;
+                const ctxEl = document.getElementById("categoryContext");
+                const tiles = [];
+
+                if (cat.id === "career-intelligence") {
+                    if (d.targetCareer) tiles.push(`<div><span>Target role:</span><strong>${esc(d.targetCareer)}</strong></div>`);
+                    if (d.careerReadiness !== null) tiles.push(`<div><span>Overall readiness:</span><strong>${d.careerReadiness}%</strong></div>`);
+                    if (d.simulations?.completedCount) tiles.push(`<div><span>Simulations completed:</span><strong>${d.simulations.completedCount}</strong></div>`);
+                } else if (cat.id === "resume-profile") {
+                    tiles.push(`<div><span>Resume status:</span><strong>${d.hasResume ? "Saved" : "Not uploaded"}</strong></div>`);
+                    if (d.atsCompatibility !== null) tiles.push(`<div><span>ATS readiness:</span><strong>${d.atsCompatibility}%</strong></div>`);
+                    if (d.truthCredibility !== null) tiles.push(`<div><span>Truth check:</span><strong>${d.truthCredibility}%</strong></div>`);
+                } else if (cat.id === "learning-practice") {
+                    tiles.push(`<div><span>Problems solved:</span><strong>${d.coding.solvedCount} / ${d.coding.totalProblems}</strong></div>`);
+                    tiles.push(`<div><span>Current streak:</span><strong>${d.coding.currentStreak} day(s)</strong></div>`);
+                    if (d.roadmap?.totalSteps) tiles.push(`<div><span>Roadmap milestones:</span><strong>${d.roadmap.completedSteps} / ${d.roadmap.totalSteps}</strong></div>`);
+                } else if (cat.id === "opportunities") {
+                    if (d.targetCareer) tiles.push(`<div><span>Target role:</span><strong>${esc(d.targetCareer)}</strong></div>`);
+                    tiles.push(`<div><span>Tracked opportunities:</span><strong>${d.applications?.total || 0}</strong></div>`);
+                } else if (cat.id === "interview-readiness") {
+                    tiles.push(`<div><span>Interview answers evaluated:</span><strong>${d.interviewPrep?.sessionsCount || 0}</strong></div>`);
+                    if (d.simulations?.completedCount) tiles.push(`<div><span>Simulations completed:</span><strong>${d.simulations.completedCount}</strong></div>`);
+                }
+
+                if (tiles.length > 0 && ctxEl) {
+                    ctxEl.innerHTML = tiles.join("");
+                    ctxEl.style.display = "flex";
+                }
+            } catch {
+                // ignore
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-profile">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html" class="is-active" aria-current="page">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="profile-page">
+        <div class="profile-container">
+            <div id="profilePageNav"></div>
+            <!-- PROFILE HEADER -->
+            <div class="profile-header">
+                <div class="profile-identity">
+                    <div class="large-profile-avatar" id="profileAvatar">U</div>
+                    <div>
+                        <h1 id="profileHeadingName">My profile</h1>
+                        <p id="profileHeadingEmail">Manage your Career Bridge student details</p>
+                    </div>
+                </div>
+                <div class="cb-tags-row">
+                    <button type="button" class="btn btn-secondary" id="editProfileBtn" onclick="focusProfileEdit()">
+                        <span data-icon="profile" data-icon-size="16" aria-hidden="true"></span>
+                        Edit profile
+                    </button>
+                    <a href="settings.html" class="btn btn-ghost">
+                        <span data-icon="settings" data-icon-size="16" aria-hidden="true"></span>
+                        Settings
+                    </a>
+                </div>
+            </div>
+
+            <!-- PROFILE OVERVIEW -->
+            <div class="profile-card">
+                <h2>Academic and career overview</h2>
+                <p class="profile-description">Saved details used to personalize your recommendations.</p>
+                <div class="profile-grid">
+                    <div class="meta-tile">
+                        <span>College</span>
+                        <strong id="summaryCollege">Not set</strong>
+                    </div>
+                    <div class="meta-tile">
+                        <span>Branch &amp; year</span>
+                        <strong id="summaryBranchYear">Not set</strong>
+                    </div>
+                    <div class="meta-tile">
+                        <span>Target career</span>
+                        <strong id="summaryCareer">Not set</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE FORM -->
+            <div class="profile-card" id="profileFormCard">
+                <h2>Personal details</h2>
+                <p class="profile-description">Update your details and save changes to keep your profile current.</p>
+
+                <form id="profileForm">
+                    <div class="profile-form-grid">
+                        <div class="form-group">
+                            <label for="profileName">Full name</label>
+                            <input type="text" id="profileName" class="input" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileEmail">Email</label>
+                            <input type="email" id="profileEmail" class="input" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profilePhone">Phone number</label>
+                            <input type="tel" id="profilePhone" class="input" placeholder="Optional contact number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileCollege">College</label>
+                            <input type="text" id="profileCollege" class="input" placeholder="Enter your college name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileBranch">Branch</label>
+                            <select id="profileBranch" class="select">
+                                <option value="">Select branch</option>
+                                <option value="CSE">Computer Science and Engineering</option>
+                                <option value="ECE">Electronics and Communication</option>
+                                <option value="EEE">Electrical and Electronics</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="MECH">Mechanical Engineering</option>
+                                <option value="CIVIL">Civil Engineering</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileYear">Graduation year</label>
+                            <select id="profileYear" class="select">
+                                <option value="">Select year</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="profileCareer">Target career</label>
+                            <select id="profileCareer" class="select">
+                                <option value="">Select target career</option>
+                                <option value="Software Developer">Software Developer</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Python Developer">Python Developer</option>
+                                <option value="Data Analyst">Data Analyst</option>
+                                <option value="AI / ML Engineer">AI / ML Engineer</option>
+                                <option value="Cloud Engineer">Cloud Engineer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="profileMessage" class="profile-message" role="status" aria-live="polite"></div>
+
+                    <div class="profile-actions mobile-sticky-bar">
+                        <button type="button" class="btn btn-secondary" data-cb-back-action>
+                            Back
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Save changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Career guidance for students</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script>
+        const savedUser = localStorage.getItem("careerBridgeCurrentUser");
+
+        if (!savedUser) {
+            try { sessionStorage.setItem("cb_nav_replace_flag", "1"); } catch {}
+            window.location.replace("login.html?redirect=" + encodeURIComponent("profile.html"));
+        }
+
+        const user = JSON.parse(savedUser);
+
+        document.getElementById("profileName").value = user.name || "";
+        document.getElementById("profileEmail").value = user.email || "";
+        document.getElementById("profilePhone").value = user.phone || "";
+        document.getElementById("profileCollege").value = user.college || "";
+        document.getElementById("profileBranch").value = user.branch || "";
+        document.getElementById("profileYear").value = user.graduationYear || "";
+        document.getElementById("profileCareer").value = user.targetCareer || "";
+
+        function refreshSummaryHeader(u) {
+            const nameEl = document.getElementById("profileHeadingName");
+            const emailEl = document.getElementById("profileHeadingEmail");
+            const colEl = document.getElementById("summaryCollege");
+            const brEl = document.getElementById("summaryBranchYear");
+            const carEl = document.getElementById("summaryCareer");
+
+            if (nameEl) nameEl.textContent = u.name || "My profile";
+            if (emailEl) emailEl.textContent = u.email || "Manage your Career Bridge student details";
+            if (colEl) colEl.textContent = u.college || "Not set";
+            if (brEl) {
+                const parts = [u.branch, u.graduationYear].filter(Boolean);
+                brEl.textContent = parts.length ? parts.join(" · ") : "Not set";
+            }
+            if (carEl) carEl.textContent = u.targetCareer || "Not set";
+        }
+
+        function updateAvatar(name) {
+            const words = name.trim().split(/\s+/);
+            let initials = "";
+
+            if (words.length >= 2) {
+                initials = words[0].charAt(0) + words[1].charAt(0);
+            } else {
+                initials = name.charAt(0);
+            }
+
+            document.getElementById("profileAvatar").textContent = initials.toUpperCase();
+        }
+
+        function focusProfileEdit() {
+            const card = document.getElementById("profileFormCard");
+            const input = document.getElementById("profileName");
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (input) input.focus();
+        }
+
+        updateAvatar(user.name || "User");
+        refreshSummaryHeader(user);
+
+        (async function hydrateProfile() {
+            const token = localStorage.getItem("careerBridgeAuthToken");
+            if (!token) return;
+            try {
+                const res = await fetch("/api/profile", { headers: { Authorization: "Bearer " + token } });
+                const json = await res.json();
+                if (res.ok && json.success && json.user) {
+                    const merged = { ...user, ...json.user };
+                    localStorage.setItem("careerBridgeCurrentUser", JSON.stringify(merged));
+                    document.getElementById("profileName").value = merged.name || "";
+                    document.getElementById("profileEmail").value = merged.email || "";
+                    document.getElementById("profilePhone").value = merged.phone || "";
+                    document.getElementById("profileCollege").value = merged.college || "";
+                    document.getElementById("profileBranch").value = merged.branch || "";
+                    document.getElementById("profileYear").value = merged.graduationYear || "";
+                    document.getElementById("profileCareer").value = merged.targetCareer || "";
+                    updateAvatar(merged.name || "User");
+                    refreshSummaryHeader(merged);
+                }
+            } catch {
+                // keep local copy if offline
+            }
+        })();
+
+        document.getElementById("profileForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const updatedUser = {
+                ...user,
+                name: document.getElementById("profileName").value.trim(),
+                email: document.getElementById("profileEmail").value.trim().toLowerCase(),
+                phone: document.getElementById("profilePhone").value.trim(),
+                college: document.getElementById("profileCollege").value.trim(),
+                branch: document.getElementById("profileBranch").value,
+                graduationYear: document.getElementById("profileYear").value,
+                targetCareer: document.getElementById("profileCareer").value
+            };
+
+            const token = localStorage.getItem("careerBridgeAuthToken");
+            if (token) {
+                try {
+                    const res = await fetch("/api/profile", {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer " + token
+                        },
+                        body: JSON.stringify(updatedUser)
+                    });
+                    const json = await res.json();
+                    if (res.ok && json.success && json.user) {
+                        Object.assign(updatedUser, json.user);
+                    }
+                } catch {
+                    // continue saving locally
+                }
+            }
+
+            localStorage.setItem("careerBridgeCurrentUser", JSON.stringify(updatedUser));
+
+            const message = document.getElementById("profileMessage");
+            message.textContent = "Profile updated successfully.";
+            message.classList.add("success");
+
+            updateAvatar(updatedUser.name);
+            refreshSummaryHeader(updatedUser);
+        });
+    </script>
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script src="motion.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.mountPageNav("#profilePageNav", [
+                    { label: "Dashboard", href: "index.html" },
+                    { label: "Profile" }
+                ]);
+            }
+        });
+    </script>
+</body>
+</html>

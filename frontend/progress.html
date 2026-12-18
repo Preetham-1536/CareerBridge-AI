@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Progress | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-progress">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html" class="is-active" aria-current="page">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="cb-page-wrap">
+        <div id="progressBreadcrumb"></div>
+
+        <section class="cb-category-hero">
+            <h1>My Progress</h1>
+            <p>A verified overview of your learning, coding practice, resume checks, and interview preparation.</p>
+        </section>
+
+        <div id="progressContent">
+            <div class="analysis-loading"><p class="loading-note">Loading your progress...</p></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Don't Just Find a Job. Build Your Career.</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const ia = window.CareerBridgeIA;
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.mountPageNav("#progressBreadcrumb", [
+                    { label: "Dashboard", href: "index.html" },
+                    { label: "My Progress" }
+                ]);
+            } else {
+                document.getElementById("progressBreadcrumb").innerHTML = ia.renderBreadcrumb([
+                    { label: "Dashboard", href: "index.html" },
+                    { label: "My Progress" }
+                ]);
+            }
+
+            const container = document.getElementById("progressContent");
+            try {
+                const fetcher = window.cbApiFetch ? window.cbApiFetch : fetch;
+                const [dashRes, codingRes] = await Promise.all([
+                    fetcher("/api/dashboard"),
+                    fetcher("/api/coding/progress").catch(() => null)
+                ]);
+                const json = await dashRes.json();
+                if (!dashRes.ok || !json.success || !json.data) throw new Error("Unable to load progress.");
+                const d = json.data;
+                const codingJson = codingRes && codingRes.ok ? await codingRes.json().catch(() => null) : null;
+                const codingFull = codingJson?.data || {};
+
+                // Real-data Career Readiness Dimensions
+                const codingPct = d.coding?.totalProblems > 0 && d.coding?.attemptedCount > 0
+                    ? Math.round((d.coding.solvedCount / d.coding.totalProblems) * 100)
+                    : null;
+                const learningPct = d.roadmap?.totalSteps > 0
+                    ? Math.round((d.roadmap.completedSteps / d.roadmap.totalSteps) * 100)
+                    : null;
+                const resumeVal = d.atsCompatibility !== null && d.atsCompatibility !== undefined
+                    ? d.atsCompatibility
+                    : d.resumeHealth;
+                const readinessMetrics = [
+                    { label: "Resume & ATS", val: resumeVal },
+                    { label: "Coding Practice", val: codingPct },
+                    { label: "Learning Roadmap", val: learningPct },
+                    { label: "Career Simulation", val: d.simulations?.averageScore ?? null }
+                ].filter((m) => m.val !== null && m.val !== undefined);
+
+                // Real-data Coding Activity Trajectory (last 14 days from activityCalendar)
+                const cal = codingFull.activityCalendar || {};
+                const days = [];
+                const today = new Date();
+                let totalRecentSubmissions = 0;
+                for (let i = 13; i >= 0; i--) {
+                    const dt = new Date(today.getTime() - i * 86400000);
+                    const iso = dt.toISOString().slice(0, 10);
+                    const count = Number(cal[iso] || 0);
+                    totalRecentSubmissions += count;
+                    days.push({ iso: iso.slice(5), count });
+                }
+
+                function buildActivityCurveSvg(points) {
+                    const w = 540, h = 150, padX = 18, padY = 18;
+                    const maxVal = Math.max(3, ...points.map((p) => p.count));
+                    const coords = points.map((p, idx) => {
+                        const x = padX + (idx / Math.max(1, points.length - 1)) * (w - padX * 2);
+                        const y = h - padY - (p.count / maxVal) * (h - padY * 2);
+                        return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), label: p.iso, count: p.count };
+                    });
+                    const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x},${c.y}`).join(" ");
+                    const areaPath = `${linePath} L${coords[coords.length - 1].x},${h - padY} L${coords[0].x},${h - padY} Z`;
+                    return `
+                        <svg viewBox="0 0 ${w} ${h}" class="cb-chart-svg" role="img" aria-label="14-day coding practice submission trajectory">
+                            <defs>
+                                <linearGradient id="cbAuroraArea" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#36D6C3" stop-opacity="0.28" />
+                                    <stop offset="100%" stop-color="#43BFD5" stop-opacity="0.01" />
+                                </linearGradient>
+                                <linearGradient id="cbAuroraStroke" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#43BFD5" />
+                                    <stop offset="55%" stop-color="#36D6C3" />
+                                    <stop offset="100%" stop-color="#83F0DF" />
+                                </linearGradient>
+                            </defs>
+                            <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" />
+                            <line x1="${padX}" y1="${Math.round((h) / 2)}" x2="${w - padX}" y2="${Math.round((h) / 2)}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" stroke-width="1" />
+                            <path d="${areaPath}" fill="url(#cbAuroraArea)" />
+                            <path d="${linePath}" fill="none" stroke="url(#cbAuroraStroke)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            ${coords.map((c) => `
+                                <circle cx="${c.x}" cy="${c.y}" r="${c.count > 0 ? 4 : 2.5}" fill="${c.count > 0 ? "#83F0DF" : "var(--surface)"}" stroke="#36D6C3" stroke-width="1.5">
+                                    <title>${c.label}: ${c.count} submission(s)</title>
+                                </circle>
+                            `).join("")}
+                        </svg>
+                    `;
+                }
+
+                container.innerHTML = `
+                    <div class="cb-feature-list">
+                        <div class="cb-panel">
+                            <h2>Career Readiness Overview</h2>
+                            ${readinessMetrics.length ? `
+                                <div class="cb-progress-trio" style="margin-top:14px;">
+                                    ${readinessMetrics.map((m) => `
+                                        <div class="cb-trio-item">
+                                            <div class="cb-trio-head">
+                                                <span>${esc(m.label)}</span>
+                                                <strong>${esc(m.val)}%</strong>
+                                            </div>
+                                            <div class="score-bar" role="progressbar" aria-valuenow="${m.val}" aria-valuemin="0" aria-valuemax="100">
+                                                <span class="score-bar-fill" style="transform:scaleX(${(m.val / 100).toFixed(4)})"></span>
+                                            </div>
+                                        </div>
+                                    `).join("")}
+                                </div>
+                            ` : `<p class="insight-muted" style="margin-top:10px;">Analyze your resume, solve coding challenges, or run a simulation to chart real readiness dimensions.</p>`}
+                        </div>
+
+                        <div class="cb-panel">
+                            <h2>Practice Trajectory (14 Days)</h2>
+                            ${totalRecentSubmissions > 0 ? `
+                                <div class="cb-chart-box" style="margin-top:14px;">
+                                    ${buildActivityCurveSvg(days)}
+                                    <p class="insight-muted" style="font-size:12.5px;margin-top:8px;">${totalRecentSubmissions} genuine code submission(s) recorded across the past 14 days.</p>
+                                </div>
+                            ` : `
+                                <p class="insight-muted" style="margin-top:10px;">No coding submissions recorded in the past 14 days yet. Solve your first challenge to plot real practice growth.</p>
+                                <div style="margin-top:14px;">
+                                    <a href="feature.html?feature=codingArena&cat=learning-practice" class="btn btn-secondary btn-sm">Start Coding Practice</a>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+
+                    <div class="cb-feature-list" style="margin-top:20px;">
+                        <div class="cb-panel">
+                            <h2>Learning Progress</h2>
+                            <p class="insight-muted">${d.roadmap?.totalSteps
+                                ? `${d.roadmap.completedSteps} of ${d.roadmap.totalSteps} recommended skills completed`
+                                : "No learning roadmap activity yet."}</p>
+                            <div style="margin-top:14px;">
+                                <a href="feature.html?feature=nextskill&cat=learning-practice" class="btn btn-secondary btn-sm">Open Learning Plan</a>
+                            </div>
+                        </div>
+
+                        <div class="cb-panel">
+                            <h2>Coding Progress</h2>
+                            <p class="insight-muted">${d.coding.solvedCount > 0 || d.coding.attemptedCount > 0
+                                ? `${d.coding.solvedCount} / ${d.coding.totalProblems} solved · ${d.coding.acceptanceRate}% acceptance · ${d.coding.currentStreak} day streak`
+                                : "Start your first coding problem."}</p>
+                            <div style="margin-top:14px;">
+                                <a href="feature.html?feature=practice&cat=learning-practice" class="btn btn-secondary btn-sm">Open Coding Practice</a>
+                            </div>
+                        </div>
+
+                        <div class="cb-panel">
+                            <h2>Resume History</h2>
+                            <p class="insight-muted">${d.hasResume
+                                ? `Profile completeness: ${d.resumeHealth ?? "Saved"}%${d.atsCompatibility !== null ? ` · ATS: ${d.atsCompatibility}%` : ""}${d.truthCredibility !== null ? ` · Truth check: ${d.truthCredibility}%` : ""}`
+                                : "Upload your resume to begin your analysis."}</p>
+                            <div style="margin-top:14px;">
+                                <a href="feature.html?feature=resume&cat=resume-profile" class="btn btn-secondary btn-sm">Open Resume Analyzer</a>
+                            </div>
+                        </div>
+
+                        <div class="cb-panel">
+                            <h2>Interview &amp; Simulation History</h2>
+                            <p class="insight-muted">${(d.interviewPrep?.sessionsCount || 0) + (d.simulations?.completedCount || 0) > 0
+                                ? `${d.interviewPrep.sessionsCount} interview response(s) · ${d.simulations.completedCount} career simulation(s)`
+                                : "No interview or simulation sessions yet."}</p>
+                            <div style="margin-top:14px;">
+                                <a href="feature.html?feature=interview&cat=interview-readiness" class="btn btn-secondary btn-sm">Open Interview Coach</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cb-panel" style="margin-top:20px;">
+                        <h2 class="cb-section-title">Completed Activities</h2>
+                        ${(d.recentActivity || []).length
+                            ? `<ul class="learning-list">${d.recentActivity.map((a) => `<li><strong>${esc(a.type)}:</strong> ${esc(a.label)}</li>`).join("")}</ul>`
+                            : `<p class="insight-muted">No completed activities recorded yet.</p>`}
+                    </div>
+                `;
+            } catch (err) {
+                container.innerHTML = `<div class="error-box"><h3>Unable to load progress</h3><p>${esc(err.message)}</p></div>`;
+            }
+        });
+    </script>
+</body>
+</html>

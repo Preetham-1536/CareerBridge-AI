@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Career plan | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-career">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="career-container">
+        <div id="caBreadcrumb"></div>
+        <section class="career-header">
+            <h1>Build your career plan</h1>
+            <p>Answer three quick questions about your background, skills interest, and goal to see recommended next steps.</p>
+        </section>
+
+        <!-- STEPPED FORM -->
+        <section class="card" aria-label="Career background form">
+            <div class="step-indicator">
+                <span class="step-count" id="careerStepLabel">Step 1 of 3</span>
+                <div class="step-pills" aria-hidden="true">
+                    <span class="step-pill is-active" data-step-pill="1">Your background</span>
+                    <span class="step-pill" data-step-pill="2">Skills</span>
+                    <span class="step-pill" data-step-pill="3">Goal</span>
+                </div>
+            </div>
+
+            <!-- STEP 1: YOUR BACKGROUND -->
+            <div class="form-step" data-step="1">
+                <h2>Your background</h2>
+                <p>Select your current education level and academic year.</p>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="education">Current education</label>
+                        <select id="education" class="select" aria-describedby="educationHelp">
+                            <option value="">Select</option>
+                            <option>B.Tech</option>
+                            <option>B.E</option>
+                            <option>B.Sc</option>
+                            <option>M.Tech</option>
+                            <option>MCA</option>
+                        </select>
+                        <p id="educationHelp" class="field-help">Example: B.Tech or B.Sc</p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="year">Current year</label>
+                        <select id="year" class="select" aria-describedby="yearHelp">
+                            <option value="">Select</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                            <option>Graduate</option>
+                        </select>
+                        <p id="yearHelp" class="field-help">Helps prioritize internships or placements.</p>
+                    </div>
+                </div>
+
+                <p class="field-error" id="step1Error" role="alert"></p>
+
+                <div class="step-nav mobile-sticky-bar">
+                    <span></span>
+                    <button type="button" class="btn btn-primary" onclick="nextCareerStep(1)">Continue</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: SKILLS -->
+            <div class="form-step hidden" data-step="2">
+                <h2>Skills and focus area</h2>
+                <p>Choose the technical area you want to focus on.</p>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="domain">Interested domain</label>
+                        <select id="domain" class="select" aria-describedby="domainHelp">
+                            <option value="">Select domain</option>
+                            <option>Software Development</option>
+                            <option>Full Stack Development</option>
+                            <option>Python Development</option>
+                            <option>Data Analytics</option>
+                            <option>AI / Machine Learning</option>
+                            <option>Cyber Security</option>
+                            <option>Cloud Computing</option>
+                            <option>Not Sure</option>
+                        </select>
+                        <p id="domainHelp" class="field-help">You can pick Not Sure to explore options.</p>
+                    </div>
+                </div>
+
+                <p class="field-error" id="step2Error" role="alert"></p>
+
+                <div class="step-nav mobile-sticky-bar">
+                    <button type="button" class="btn btn-secondary" onclick="prevCareerStep(2)">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextCareerStep(2)">Continue</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: GOAL -->
+            <div class="form-step hidden" data-step="3">
+                <h2>Goal</h2>
+                <p>Select what you are working toward right now.</p>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="goal">Career goal</label>
+                        <select id="goal" class="select" aria-describedby="goalHelp">
+                            <option value="">Select goal</option>
+                            <option>Get Internship</option>
+                            <option>Get Campus Placement</option>
+                            <option>Prepare for Jobs</option>
+                            <option>Prepare for GATE</option>
+                            <option>Government Job</option>
+                            <option>Not Sure</option>
+                        </select>
+                        <p id="goalHelp" class="field-help">Example: Get Internship or Get Campus Placement</p>
+                    </div>
+                </div>
+
+                <p class="field-error" id="step3Error" role="alert"></p>
+
+                <div class="step-nav mobile-sticky-bar">
+                    <button type="button" class="btn btn-secondary" onclick="prevCareerStep(3)">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="analyzeCareer()">Analyze my profile</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYSIS RESULT -->
+        <section id="careerResult" class="career-result hidden" aria-live="polite">
+            <div class="section-header">
+                <h2>Recommended direction</h2>
+                <p>Based on your selections, here is a practical starting plan.</p>
+            </div>
+
+            <div class="analysis-two-col">
+                <div class="analysis-main-col">
+                    <div class="card">
+                        <h3>Your direction</h3>
+                        <div id="careerDirection" class="insight-note">
+                            <p>Your career direction will appear here.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-heading">
+                            <h3>Priority skills</h3>
+                            <p>Core areas to build first.</p>
+                        </div>
+
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <span>Data Structures &amp; Algorithms</span>
+                                <span class="chip chip-danger">High priority</span>
+                            </div>
+                            <div class="skill-item">
+                                <span>SQL &amp; DBMS</span>
+                                <span class="chip chip-danger">High priority</span>
+                            </div>
+                            <div class="skill-item">
+                                <span>JavaScript</span>
+                                <span class="chip chip-warning">Medium priority</span>
+                            </div>
+                            <div class="skill-item">
+                                <span>REST APIs</span>
+                                <span class="chip chip-warning">Medium priority</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary" onclick="showSkillGap()">
+                            Open skill gap report
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-heading">
+                            <h3>Preparation progress (live)</h3>
+                            <p>Computed from your actual Career Bridge activity.</p>
+                        </div>
+
+                        <div class="progress-container" id="careerProgressContainer">
+                            <div>
+                                <div class="progress-label">
+                                    <span>Resume &amp; ATS Readiness</span>
+                                    <span id="cpResumePct">Not assessed</span>
+                                </div>
+                                <div class="score-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                    <span class="score-bar-fill" id="cpResumeBar" style="transform:scaleX(0)"></span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="progress-label">
+                                    <span>Coding Practice Progress</span>
+                                    <span id="cpCodingPct">0%</span>
+                                </div>
+                                <div class="score-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                    <span class="score-bar-fill" id="cpCodingBar" style="transform:scaleX(0)"></span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="progress-label">
+                                    <span>Simulations &amp; Aptitude</span>
+                                    <span id="cpSimPct">Not assessed</span>
+                                </div>
+                                <div class="score-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                    <span class="score-bar-fill" id="cpSimBar" style="transform:scaleX(0)"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="sticky-panel">
+                    <span class="result-label">Next priority</span>
+                    <h3 id="nextAction">Start with Data Structures &amp; Algorithms</h3>
+                    <p class="insight-muted">Focus on this foundation before moving on to frameworks.</p>
+
+                    <div class="insight-note">
+                        <button type="button" class="btn btn-primary btn-block" onclick="startNextAction()">
+                            Open learning roadmap
+                        </button>
+                    </div>
+
+                    <div class="insight-note">
+                        <h3>Next steps</h3>
+                        <div class="action-list">
+                            <button type="button" class="btn btn-secondary btn-block" onclick="generateRoadmap()">Learning roadmap</button>
+                            <button type="button" class="btn btn-secondary btn-block" onclick="findJobs()">Job match score</button>
+                            <button type="button" class="btn btn-secondary btn-block" onclick="findInternships()">Internship finder</button>
+                            <button type="button" class="btn btn-secondary btn-block" onclick="getProjectIdeas()">Get project ideas</button>
+                            <button type="button" class="btn btn-secondary btn-block" onclick="improveResume()">Analyze my resume</button>
+                            <button type="button" class="btn btn-secondary btn-block" onclick="startInterview()">Interview practice</button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Career guidance for students</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script>
+        function getCareerStepLabel(step) {
+            if (step === "result") return "Recommended Direction";
+            return "Step " + step + " of 3";
+        }
+
+        function showCareerStep(step, opts) {
+            var options = opts || {};
+            var isResult = step === "result";
+            var formStep = isResult ? 3 : Number(step) || 1;
+            var resultEl = document.getElementById("careerResult");
+            var formCard = document.querySelector('[aria-label="Career background form"]');
+
+            document.querySelectorAll(".form-step").forEach(function (el) {
+                el.classList.toggle("hidden", Number(el.getAttribute("data-step")) !== formStep);
+            });
+            document.querySelectorAll("[data-step-pill]").forEach(function (pill) {
+                var num = Number(pill.getAttribute("data-step-pill"));
+                pill.classList.toggle("is-active", !isResult && num === formStep);
+                pill.classList.toggle("is-done", isResult || num < formStep);
+            });
+            var label = document.getElementById("careerStepLabel");
+            if (label) label.textContent = "Step " + formStep + " of 3";
+
+            if (resultEl) {
+                if (isResult) {
+                    resultEl.classList.remove("hidden");
+                } else {
+                    resultEl.classList.add("hidden");
+                }
+            }
+            if (formCard) {
+                formCard.classList.toggle("hidden", isResult);
+            }
+
+            if (options.pushHistory && window.CareerBridgeNav) {
+                var url = step === 1 ? "career-analysis.html" : "career-analysis.html?step=" + encodeURIComponent(String(step));
+                window.CareerBridgeNav.pushSubState("ca-step", { step: step }, url, getCareerStepLabel(step));
+            }
+            if (typeof window.cbUpdateCareerBreadcrumb === "function") {
+                window.cbUpdateCareerBreadcrumb(step);
+            }
+        }
+
+        function nextCareerStep(current) {
+            if (current === 1) {
+                var edu = document.getElementById("education").value;
+                var yr = document.getElementById("year").value;
+                var err1 = document.getElementById("step1Error");
+                if (!edu || !yr) {
+                    err1.textContent = "Please select your education and current year.";
+                    return;
+                }
+                err1.textContent = "";
+                showCareerStep(2, { pushHistory: true });
+            } else if (current === 2) {
+                var dom = document.getElementById("domain").value;
+                var err2 = document.getElementById("step2Error");
+                if (!dom) {
+                    err2.textContent = "Please select an interested domain.";
+                    return;
+                }
+                err2.textContent = "";
+                showCareerStep(3, { pushHistory: true });
+            }
+        }
+
+        function prevCareerStep(current) {
+            if (window.CareerBridgeNav) {
+                var prev = window.CareerBridgeNav.getPreviousEntry();
+                if (prev && prev.entry && prev.entry.subKey === "ca-step") {
+                    window.CareerBridgeNav.back();
+                    return;
+                }
+            }
+            showCareerStep(Math.max(1, current - 1), { pushHistory: false });
+        }
+    </script>
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script src="motion.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            window.cbUpdateCareerBreadcrumb = function (step) {
+                const bc = document.getElementById("caBreadcrumb");
+                if (!bc || !window.CareerBridgeIA) return;
+                const items = [
+                    { label: "Dashboard", href: "index.html" },
+                    { label: "Career Intelligence", href: "category.html?cat=career-intelligence" }
+                ];
+                if (step === "result") {
+                    items.push({ label: "Career Analysis", href: "career-analysis.html" });
+                    items.push({ label: "Recommended Direction" });
+                } else if (Number(step) > 1) {
+                    items.push({ label: "Career Analysis", href: "career-analysis.html" });
+                    items.push({ label: "Step " + step });
+                } else {
+                    items.push({ label: "Career Analysis" });
+                }
+                if (window.CareerBridgeNav) {
+                    window.CareerBridgeNav.mountPageNav(bc, items);
+                } else {
+                    bc.innerHTML = window.CareerBridgeIA.renderBreadcrumb(items);
+                }
+            };
+
+            const initialStepParam = new URLSearchParams(window.location.search).get("step");
+            const initialStep = initialStepParam === "2" || initialStepParam === "3" ? Number(initialStepParam) : 1;
+            if (initialStep !== 1) {
+                showCareerStep(initialStep, { pushHistory: false });
+            } else {
+                window.cbUpdateCareerBreadcrumb(1);
+            }
+
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.onStateChange(function (evt) {
+                    if (evt.subKey === "ca-step" && evt.subData && evt.subData.step) {
+                        showCareerStep(evt.subData.step, { pushHistory: false });
+                    } else {
+                        showCareerStep(1, { pushHistory: false });
+                    }
+                });
+            }
+            try {
+                const res = await (window.cbApiFetch ? window.cbApiFetch("/api/dashboard") : fetch("/api/dashboard"));
+                const json = await res.json();
+                if (!json.success || !json.data) return;
+                const d = json.data;
+                const resumeVal = d.atsCompatibility ?? d.resumeHealth;
+                if (resumeVal !== null && resumeVal !== undefined) {
+                    document.getElementById("cpResumePct").textContent = resumeVal + "%";
+                    document.getElementById("cpResumeBar").style.transform = "scaleX(" + (resumeVal / 100).toFixed(4) + ")";
+                }
+                const codingVal = d.coding?.totalProblems ? Math.round((d.coding.solvedCount / d.coding.totalProblems) * 100) : 0;
+                document.getElementById("cpCodingPct").textContent = d.coding.solvedCount + "/" + d.coding.totalProblems + " (" + codingVal + "%)";
+                document.getElementById("cpCodingBar").style.transform = "scaleX(" + (codingVal / 100).toFixed(4) + ")";
+                const simVal = d.simulations?.averageScore ?? d.aptitude?.latestScore;
+                if (simVal !== null && simVal !== undefined) {
+                    document.getElementById("cpSimPct").textContent = simVal + "%";
+                    document.getElementById("cpSimBar").style.transform = "scaleX(" + (simVal / 100).toFixed(4) + ")";
+                }
+            } catch {
+                // ignore
+            }
+        });
+    </script>
+</body>
+</html>

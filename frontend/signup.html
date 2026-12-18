@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-auth">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="auth-page">
+        <div class="auth-shell">
+            <div id="authPageNav" class="cb-page-nav" style="margin-bottom:14px;"></div>
+
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo-icon" aria-hidden="true">CB</div>
+                    <h1>Create account</h1>
+                    <p>Set up your Career Bridge student profile.</p>
+                </div>
+
+                <form id="signupForm" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="signupName">Full name</label>
+                        <input
+                            type="text"
+                            id="signupName"
+                            class="input"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="80"
+                            placeholder="Your full name"
+                            aria-describedby="signupNameError"
+                            required
+                        >
+                        <p id="signupNameError" class="field-error" role="alert"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupEmail">Email</label>
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            class="input"
+                            autocomplete="email"
+                            maxlength="254"
+                            placeholder="you@example.com"
+                            aria-describedby="signupEmailError"
+                            required
+                        >
+                        <p id="signupEmailError" class="field-error" role="alert"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-wrap">
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                class="input"
+                                autocomplete="new-password"
+                                minlength="5"
+                                maxlength="128"
+                                placeholder="5 or more characters"
+                                aria-describedby="signupPasswordHelp signupPasswordError"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="toggleSignupPassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                <span data-icon="eye" data-icon-size="16" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <p id="signupPasswordHelp" class="field-help">Use at least 5 characters.</p>
+                        <p id="signupPasswordError" class="field-error" role="alert"></p>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-block"
+                        id="signupButton"
+                    >
+                        Create account
+                    </button>
+                </form>
+
+                <p id="signupMessage" class="auth-status" role="status" aria-live="polite"></p>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="login.html">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Career guidance for students</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script>
+    "use strict";
+
+    const signupForm = document.getElementById("signupForm");
+    const signupMessage = document.getElementById("signupMessage");
+    const signupButton = document.getElementById("signupButton");
+    const toggleSignupPassword = document.getElementById("toggleSignupPassword");
+    const signupPasswordInput = document.getElementById("signupPassword");
+    const signupNameInput = document.getElementById("signupName");
+    const signupEmailInput = document.getElementById("signupEmail");
+    const signupNameError = document.getElementById("signupNameError");
+    const signupEmailError = document.getElementById("signupEmailError");
+    const signupPasswordError = document.getElementById("signupPasswordError");
+
+    if (toggleSignupPassword && signupPasswordInput) {
+        toggleSignupPassword.addEventListener("click", function () {
+            const visible = signupPasswordInput.type === "text";
+            signupPasswordInput.type = visible ? "password" : "text";
+            toggleSignupPassword.setAttribute("aria-pressed", visible ? "false" : "true");
+            toggleSignupPassword.setAttribute("aria-label", visible ? "Show password" : "Hide password");
+            if (window.CareerBridgeIcons) {
+                toggleSignupPassword.innerHTML = window.CareerBridgeIcons.get(visible ? "eye" : "eyeOff", 16);
+            }
+        });
+    }
+
+    signupForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const name = signupNameInput.value.trim();
+        const email = signupEmailInput.value.trim().toLowerCase();
+        const password = signupPasswordInput.value;
+
+        [signupNameError, signupEmailError, signupPasswordError].forEach(function (el) {
+            if (el) el.textContent = "";
+        });
+        [signupNameInput, signupEmailInput, signupPasswordInput].forEach(function (el) {
+            el.classList.remove("is-error");
+        });
+        signupMessage.className = "auth-status";
+        signupMessage.textContent = "";
+
+        let hasError = false;
+        if (name.length < 2 || name.length > 80) {
+            if (signupNameError) signupNameError.textContent = "Name must be between 2 and 80 characters.";
+            signupNameInput.classList.add("is-error");
+            hasError = true;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+            if (signupEmailError) signupEmailError.textContent = "Please enter a valid email address.";
+            signupEmailInput.classList.add("is-error");
+            hasError = true;
+        }
+        if (password.length < 5 || password.length > 128) {
+            if (signupPasswordError) signupPasswordError.textContent = "Password must be between 5 and 128 characters.";
+            signupPasswordInput.classList.add("is-error");
+            hasError = true;
+        }
+        if (hasError) return;
+
+        signupButton.disabled = true;
+        signupButton.classList.add("is-loading");
+        signupButton.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Creating account...</span>';
+
+        try {
+            const response = await fetch("/api/auth/signup", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (
+                !response.ok ||
+                !data.success ||
+                !data.token ||
+                !data.user
+            ) {
+                throw new Error(
+                    data.message ||
+                    "Account creation failed. Please try again."
+                );
+            }
+
+            localStorage.setItem("careerBridgeAuthToken", data.token);
+            localStorage.setItem("careerBridgeLoggedIn", "true");
+            localStorage.setItem(
+                "careerBridgeCurrentUser",
+                JSON.stringify({
+                    id: data.user.id,
+                    name: data.user.name,
+                    email: data.user.email
+                })
+            );
+
+            localStorage.removeItem("careerBridgeUser");
+
+            signupMessage.className = "auth-status is-success";
+            signupMessage.textContent = "Account created. Opening your workspace...";
+
+            const redirectParam = new URLSearchParams(window.location.search).get("redirect") || "";
+            const safeRedirect = /^[a-zA-Z0-9_-]+\.html([?#].*)?$/.test(redirectParam) ? redirectParam : "/";
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.replaceWith(safeRedirect);
+            } else {
+                window.location.replace(safeRedirect);
+            }
+
+        } catch (error) {
+            console.error("Signup request failed:", error);
+
+            signupMessage.className = "auth-status is-error";
+            signupMessage.textContent =
+                error.message ||
+                "Unable to connect to the server. Please try again.";
+
+        } finally {
+            signupButton.disabled = false;
+            signupButton.classList.remove("is-loading");
+            signupButton.textContent = "Create account";
+        }
+    });
+    </script>
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script src="motion.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.mountBackButton("#authPageNav");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1116 @@
+[
+  {
+    "id": "sum-two",
+    "title": "Sum of Two Numbers",
+    "category": "Programming Fundamentals",
+    "topic": "Variables & Data Types",
+    "difficulty": "Easy",
+    "companies": ["TCS", "Infosys", "Wipro"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read two integers from standard input and print their sum.",
+    "inputFormat": "A single line containing two space-separated integers a and b.",
+    "outputFormat": "Print a single integer: a + b.",
+    "constraints": "-10^9 <= a, b <= 10^9",
+    "hints": [
+      "Split the input line by whitespace and parse both tokens as integers.",
+      "Use 64-bit integers in C/C++/Java if values approach 10^9."
+    ],
+    "relatedIds": ["leap-digit-sum", "gcd-lcm"],
+    "cases": [
+      { "input": "2 3", "expectedOutput": "5" },
+      { "input": "10 20", "expectedOutput": "30" },
+      { "input": "-4 4", "expectedOutput": "0" },
+      { "input": "-8 -9", "expectedOutput": "-17" },
+      { "input": "100000 250000", "expectedOutput": "350000" }
+    ]
+  },
+  {
+    "id": "leap-digit-sum",
+    "title": "Leap Year & Digit Sum",
+    "category": "Programming Fundamentals",
+    "topic": "Conditions & Loops",
+    "difficulty": "Easy",
+    "companies": ["Accenture", "Cognizant"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given a year Y and a non-negative integer N, determine whether Y is a leap year (LEAP or COMMON) and compute the sum of digits of N.",
+    "inputFormat": "Two space-separated integers Y and N.",
+    "outputFormat": "Print LEAP or COMMON followed by a space and the digit sum of N.",
+    "constraints": "1 <= Y <= 9999, 0 <= N <= 10^9",
+    "hints": [
+      "A year is leap if divisible by 400, or divisible by 4 and not by 100.",
+      "Sum digits repeatedly using modulo 10 and integer division by 10."
+    ],
+    "relatedIds": ["sum-two", "factorial-trailing-zeroes"],
+    "cases": [
+      { "input": "2024 456", "expectedOutput": "LEAP 15" },
+      { "input": "1900 1009", "expectedOutput": "COMMON 10" },
+      { "input": "2000 0", "expectedOutput": "LEAP 0" },
+      { "input": "2023 999", "expectedOutput": "COMMON 27" },
+      { "input": "2400 12345", "expectedOutput": "LEAP 15" }
+    ]
+  },
+  {
+    "id": "gcd-lcm",
+    "title": "GCD and LCM",
+    "category": "Programming Fundamentals",
+    "topic": "Mathematics",
+    "difficulty": "Easy",
+    "companies": ["TCS", "Capgemini"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given two positive integers a and b, compute their Greatest Common Divisor (GCD) and Least Common Multiple (LCM).",
+    "inputFormat": "Two space-separated positive integers a and b.",
+    "outputFormat": "Print two space-separated integers: GCD and LCM.",
+    "constraints": "1 <= a, b <= 10^6",
+    "hints": [
+      "Use Euclid's algorithm: gcd(a, b) = gcd(b, a % b).",
+      "Compute lcm = (a / gcd) * b to avoid intermediate overflow."
+    ],
+    "relatedIds": ["prime-sieve-count", "recursive-power-mod"],
+    "cases": [
+      { "input": "12 18", "expectedOutput": "6 36" },
+      { "input": "7 13", "expectedOutput": "1 91" },
+      { "input": "100 25", "expectedOutput": "25 100" },
+      { "input": "1 1", "expectedOutput": "1 1" },
+      { "input": "24 36", "expectedOutput": "12 72" }
+    ]
+  },
+  {
+    "id": "prime-sieve-count",
+    "title": "Count Primes Up to N",
+    "category": "Programming Fundamentals",
+    "topic": "Number Theory",
+    "difficulty": "Medium",
+    "companies": ["Amazon", "Paytm"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given a non-negative integer n, count how many prime numbers are less than or equal to n.",
+    "inputFormat": "A single integer n.",
+    "outputFormat": "Print the count of prime numbers <= n.",
+    "constraints": "0 <= n <= 100000",
+    "hints": [
+      "Use the Sieve of Eratosthenes in O(n log log n) time.",
+      "Mark multiples starting from i * i for each prime i <= sqrt(n)."
+    ],
+    "relatedIds": ["gcd-lcm", "recursive-power-mod"],
+    "cases": [
+      { "input": "10", "expectedOutput": "4" },
+      { "input": "1", "expectedOutput": "0" },
+      { "input": "2", "expectedOutput": "1" },
+      { "input": "30", "expectedOutput": "10" },
+      { "input": "100", "expectedOutput": "25" }
+    ]
+  },
+  {
+    "id": "recursive-power-mod",
+    "title": "Fast Modular Exponentiation",
+    "category": "Programming Fundamentals",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "companies": ["Google", "Microsoft"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given integers a, b, and m, compute (a^b) mod m efficiently using divide-and-conquer recursion or binary exponentiation.",
+    "inputFormat": "Three space-separated integers a, b, and m.",
+    "outputFormat": "Print (a^b) % m.",
+    "constraints": "0 <= a <= 10^9, 0 <= b <= 10^9, 1 <= m <= 10^9 + 7",
+    "hints": [
+      "If b == 0, return 1 % m.",
+      "Compute half = powMod(a, b // 2, m), square it mod m, and multiply by a % m if b is odd."
+    ],
+    "relatedIds": ["prime-sieve-count", "factorial-trailing-zeroes"],
+    "cases": [
+      { "input": "2 10 1000", "expectedOutput": "24" },
+      { "input": "3 0 7", "expectedOutput": "1" },
+      { "input": "5 3 13", "expectedOutput": "8" },
+      { "input": "2 20 1000000007", "expectedOutput": "1048576" },
+      { "input": "7 4 10", "expectedOutput": "1" }
+    ]
+  },
+  {
+    "id": "factorial-trailing-zeroes",
+    "title": "Factorial Trailing Zeroes",
+    "category": "Programming Fundamentals",
+    "topic": "Functions & Math",
+    "difficulty": "Medium",
+    "companies": ["Microsoft", "Adobe"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given an integer n, return the number of trailing zeroes in n! (n factorial).",
+    "inputFormat": "A single integer n.",
+    "outputFormat": "Print the number of trailing zeroes in n!.",
+    "constraints": "0 <= n <= 10^9",
+    "hints": [
+      "Trailing zeroes come from factors of 10 = 2 * 5.",
+      "Since factors of 2 are plentiful, count factors of 5: floor(n/5) + floor(n/25) + floor(n/125) + ..."
+    ],
+    "relatedIds": ["leap-digit-sum", "gcd-lcm"],
+    "cases": [
+      { "input": "5", "expectedOutput": "1" },
+      { "input": "25", "expectedOutput": "6" },
+      { "input": "100", "expectedOutput": "24" },
+      { "input": "0", "expectedOutput": "0" },
+      { "input": "1000", "expectedOutput": "249" }
+    ]
+  },
+  {
+    "id": "reverse-string",
+    "title": "Reverse a String",
+    "category": "Data Structures & Algorithms",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "companies": ["TCS", "Wipro"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read one line of text and print its characters in reverse order.",
+    "inputFormat": "A single line string s (may contain spaces).",
+    "outputFormat": "Print the reversed string.",
+    "constraints": "1 <= |s| <= 10000",
+    "hints": [
+      "Read the entire line rather than stopping at whitespace.",
+      "Swap characters from both ends using two pointers or reverse the character array."
+    ],
+    "relatedIds": ["palindrome-check", "valid-anagram"],
+    "cases": [
+      { "input": "hello", "expectedOutput": "olleh" },
+      { "input": "abc", "expectedOutput": "cba" },
+      { "input": "a", "expectedOutput": "a" },
+      { "input": "a b", "expectedOutput": "b a" },
+      { "input": "CareerBridge", "expectedOutput": "egdirBreeraC" }
+    ]
+  },
+  {
+    "id": "palindrome-check",
+    "title": "Palindrome Check",
+    "category": "Data Structures & Algorithms",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "companies": ["Infosys", "Accenture"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read a lowercase word and print YES if it reads the same forward and backward, otherwise print NO.",
+    "inputFormat": "A single lowercase string s.",
+    "outputFormat": "Print YES or NO.",
+    "constraints": "1 <= |s| <= 10^5",
+    "hints": [
+      "Compare s[left] and s[right] while moving inward from both ends."
+    ],
+    "relatedIds": ["reverse-string", "valid-anagram"],
+    "cases": [
+      { "input": "madam", "expectedOutput": "YES" },
+      { "input": "hello", "expectedOutput": "NO" },
+      { "input": "a", "expectedOutput": "YES" },
+      { "input": "abca", "expectedOutput": "NO" },
+      { "input": "racecar", "expectedOutput": "YES" }
+    ]
+  },
+  {
+    "id": "valid-anagram",
+    "title": "Valid Anagram",
+    "category": "Data Structures & Algorithms",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "companies": ["Amazon", "Flipkart"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given two lowercase strings on separate lines, print YES if one is an anagram of the other, otherwise print NO.",
+    "inputFormat": "Line 1: string s. Line 2: string t.",
+    "outputFormat": "Print YES or NO.",
+    "constraints": "1 <= |s|, |t| <= 10^5",
+    "hints": [
+      "If lengths differ, immediately return NO.",
+      "Count character frequencies in a 26-element array or hash map."
+    ],
+    "relatedIds": ["palindrome-check", "two-sum"],
+    "cases": [
+      { "input": "listen\nsilent", "expectedOutput": "YES" },
+      { "input": "rat\ncar", "expectedOutput": "NO" },
+      { "input": "aabbcc\nabcabc", "expectedOutput": "YES" },
+      { "input": "hello\nhelloo", "expectedOutput": "NO" },
+      { "input": "x\nx", "expectedOutput": "YES" }
+    ]
+  },
+  {
+    "id": "largest-element",
+    "title": "Largest Element in Array",
+    "category": "Data Structures & Algorithms",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "companies": ["TCS", "Zoho"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read n followed by n integers (n >= 1) and print the largest integer.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "Print the maximum integer.",
+    "constraints": "1 <= n <= 10^5, -10^9 <= arr[i] <= 10^9",
+    "hints": [
+      "Initialize maxVal to the first element rather than 0, so negative arrays work correctly."
+    ],
+    "relatedIds": ["rotate-array-k", "max-subarray-kadane"],
+    "cases": [
+      { "input": "4\n4 9 2 7", "expectedOutput": "9" },
+      { "input": "3\n-5 -2 -9", "expectedOutput": "-2" },
+      { "input": "1\n7", "expectedOutput": "7" },
+      { "input": "4\n0 0 0 0", "expectedOutput": "0" },
+      { "input": "5\n100 45 999 -10 88", "expectedOutput": "999" }
+    ]
+  },
+  {
+    "id": "rotate-array-k",
+    "title": "Rotate Array by K Steps",
+    "category": "Data Structures & Algorithms",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "companies": ["Microsoft", "Flipkart"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given an array of n integers and a non-negative integer k, rotate the array to the right by k steps.",
+    "inputFormat": "Line 1: n and k. Line 2: n space-separated integers.",
+    "outputFormat": "Print the rotated array as space-separated integers.",
+    "constraints": "1 <= n <= 10^5, 0 <= k <= 10^9",
+    "hints": [
+      "Reduce k = k % n first.",
+      "Use the three-reversal trick: reverse all, reverse [0..k-1], reverse [k..n-1]."
+    ],
+    "relatedIds": ["largest-element", "pair-sum-sorted"],
+    "cases": [
+      { "input": "5 2\n1 2 3 4 5", "expectedOutput": "4 5 1 2 3" },
+      { "input": "4 4\n10 20 30 40", "expectedOutput": "10 20 30 40" },
+      { "input": "3 5\n1 2 3", "expectedOutput": "2 3 1" },
+      { "input": "1 10\n9", "expectedOutput": "9" },
+      { "input": "6 1\n-1 -2 3 4 5 6", "expectedOutput": "6 -1 -2 3 4 5" }
+    ]
+  },
+  {
+    "id": "two-sum",
+    "title": "Two Sum",
+    "category": "Data Structures & Algorithms",
+    "topic": "Hashing",
+    "difficulty": "Easy",
+    "companies": ["Amazon", "Google", "Meta"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read n and target, then n integers. Exactly one pair of distinct indices sums to target. Print its zero-based indices in increasing order.",
+    "inputFormat": "Line 1: n and target. Line 2: n space-separated integers.",
+    "outputFormat": "Print two space-separated 0-based indices i j (i < j).",
+    "constraints": "2 <= n <= 10^5",
+    "hints": [
+      "Store each seen value -> index in a hash map.",
+      "Before inserting arr[i], check if (target - arr[i]) already exists in the map."
+    ],
+    "relatedIds": ["pair-sum-sorted", "subarray-sum-k"],
+    "cases": [
+      { "input": "4 9\n2 7 11 15", "expectedOutput": "0 1" },
+      { "input": "3 6\n3 2 4", "expectedOutput": "1 2" },
+      { "input": "2 6\n3 3", "expectedOutput": "0 1" },
+      { "input": "4 0\n-3 5 3 8", "expectedOutput": "0 2" },
+      { "input": "5 10\n1 4 6 8 3", "expectedOutput": "1 2" }
+    ]
+  },
+  {
+    "id": "binary-search",
+    "title": "Binary Search",
+    "category": "Data Structures & Algorithms",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "companies": ["TCS", "Amazon", "Adobe"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read n and target, then n distinct sorted integers in ascending order. Print the zero-based index of target, or -1 if not present.",
+    "inputFormat": "Line 1: n and target. Line 2: n sorted integers.",
+    "outputFormat": "Print the 0-based index or -1.",
+    "constraints": "1 <= n <= 10^5",
+    "hints": [
+      "Maintain low = 0, high = n - 1 and compute mid = low + Math.floor((high - low) / 2)."
+    ],
+    "relatedIds": ["koko-eating-bananas", "pair-sum-sorted"],
+    "cases": [
+      { "input": "5 7\n1 3 5 7 9", "expectedOutput": "3" },
+      { "input": "3 2\n1 3 5", "expectedOutput": "-1" },
+      { "input": "1 4\n4", "expectedOutput": "0" },
+      { "input": "4 9\n1 2 3 9", "expectedOutput": "3" },
+      { "input": "6 -5\n-10 -5 0 2 4 8", "expectedOutput": "1" }
+    ]
+  },
+  {
+    "id": "max-subarray-kadane",
+    "title": "Maximum Subarray Sum",
+    "category": "Data Structures & Algorithms",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "companies": ["Microsoft", "Amazon", "Bloomberg"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read n followed by n integers. Print the maximum sum of a non-empty contiguous subarray.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "Print the maximum contiguous subarray sum.",
+    "constraints": "1 <= n <= 10^5, -10^5 <= arr[i] <= 10^5",
+    "hints": [
+      "Kadane's algorithm: current = max(arr[i], current + arr[i]); best = max(best, current)."
+    ],
+    "relatedIds": ["max-window-sum", "longest-increasing-subseq"],
+    "cases": [
+      { "input": "5\n-2 3 -1 4 -5", "expectedOutput": "6" },
+      { "input": "3\n-8 -2 -5", "expectedOutput": "-2" },
+      { "input": "1\n0", "expectedOutput": "0" },
+      { "input": "4\n1 2 3 4", "expectedOutput": "10" },
+      { "input": "9\n-2 1 -3 4 -1 2 1 -5 4", "expectedOutput": "6" }
+    ]
+  },
+  {
+    "id": "pair-sum-sorted",
+    "title": "Pair Sum in Sorted Array",
+    "category": "Data Structures & Algorithms",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "companies": ["Zoho", "Paytm"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given a sorted array of n integers and a target, determine if there exist two distinct indices whose elements sum to target.",
+    "inputFormat": "Line 1: n and target. Line 2: n sorted integers.",
+    "outputFormat": "Print YES or NO.",
+    "constraints": "1 <= n <= 10^5",
+    "hints": [
+      "Use two pointers left = 0 and right = n - 1. Move left++ if sum < target, right-- if sum > target."
+    ],
+    "relatedIds": ["two-sum", "max-window-sum"],
+    "cases": [
+      { "input": "5 9\n1 2 4 5 8", "expectedOutput": "YES" },
+      { "input": "4 10\n1 2 3 4", "expectedOutput": "NO" },
+      { "input": "2 6\n3 3", "expectedOutput": "YES" },
+      { "input": "4 -1\n-5 -2 1 4", "expectedOutput": "YES" },
+      { "input": "1 5\n5", "expectedOutput": "NO" }
+    ]
+  },
+  {
+    "id": "max-window-sum",
+    "title": "Maximum Sum Subarray of Size K",
+    "category": "Data Structures & Algorithms",
+    "topic": "Sliding Window",
+    "difficulty": "Easy",
+    "companies": ["Flipkart", "Swiggy"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given an array of n integers and an integer k (1 <= k <= n), find the maximum sum of any contiguous subarray of size k.",
+    "inputFormat": "Line 1: n and k. Line 2: n integers.",
+    "outputFormat": "Print the maximum window sum.",
+    "constraints": "1 <= k <= n <= 10^5",
+    "hints": [
+      "Compute the sum of the first k elements, then slide by adding arr[i] and subtracting arr[i - k]."
+    ],
+    "relatedIds": ["longest-unique-substr", "max-subarray-kadane"],
+    "cases": [
+      { "input": "5 3\n2 1 5 1 3", "expectedOutput": "9" },
+      { "input": "4 2\n-1 -2 -3 -4", "expectedOutput": "-3" },
+      { "input": "6 1\n4 -2 9 1 0 3", "expectedOutput": "9" },
+      { "input": "4 4\n1 2 3 4", "expectedOutput": "10" },
+      { "input": "5 2\n5 -1 2 8 -3", "expectedOutput": "10" }
+    ]
+  },
+  {
+    "id": "longest-unique-substr",
+    "title": "Longest Substring Without Repeating Characters",
+    "category": "Data Structures & Algorithms",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "companies": ["Amazon", "Google", "Atlassian"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given a non-empty string s, find the length of the longest substring without repeating characters.",
+    "inputFormat": "A single non-empty string s.",
+    "outputFormat": "Print the length of the longest unique-character substring.",
+    "constraints": "1 <= |s| <= 10^5",
+    "hints": [
+      "Maintain a sliding window [left..right] and a map of each character's last seen index.",
+      "When s[right] repeats inside the window, jump left to lastSeen[s[right]] + 1."
+    ],
+    "relatedIds": ["max-window-sum", "valid-anagram"],
+    "cases": [
+      { "input": "abcabcbb", "expectedOutput": "3" },
+      { "input": "bbbbb", "expectedOutput": "1" },
+      { "input": "pwwkew", "expectedOutput": "3" },
+      { "input": "abcdef", "expectedOutput": "6" },
+      { "input": "dvdf", "expectedOutput": "3" }
+    ]
+  },
+  {
+    "id": "balanced-brackets",
+    "title": "Balanced Brackets",
+    "category": "Data Structures & Algorithms",
+    "topic": "Stacks",
+    "difficulty": "Medium",
+    "companies": ["Amazon", "Goldman Sachs", "Oracle"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read a non-empty string containing only ()[]{}. Print YES if brackets are properly nested and balanced, otherwise NO.",
+    "inputFormat": "A single bracket string s.",
+    "outputFormat": "Print YES or NO.",
+    "constraints": "1 <= |s| <= 10^5",
+    "hints": [
+      "Push opening brackets onto a stack. On a closing bracket, check if the top matches."
+    ],
+    "relatedIds": ["next-greater-element"],
+    "cases": [
+      { "input": "([])", "expectedOutput": "YES" },
+      { "input": "([)]", "expectedOutput": "NO" },
+      { "input": "]", "expectedOutput": "NO" },
+      { "input": "{}[]()", "expectedOutput": "YES" },
+      { "input": "((({})))[]", "expectedOutput": "YES" }
+    ]
+  },
+  {
+    "id": "next-greater-element",
+    "title": "Next Greater Element",
+    "category": "Data Structures & Algorithms",
+    "topic": "Stacks",
+    "difficulty": "Medium",
+    "companies": ["Flipkart", "Microsoft"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given an array of n integers, for each element find the first element to its right that is strictly greater than it, or -1 if none exists.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated integers.",
+    "outputFormat": "Print n space-separated integers.",
+    "constraints": "1 <= n <= 10^5",
+    "hints": [
+      "Use a monotonic decreasing stack of indices.",
+      "Whenever arr[i] > arr[stack.top()], pop and assign arr[i] as the answer for that popped index."
+    ],
+    "relatedIds": ["balanced-brackets"],
+    "cases": [
+      { "input": "4\n4 5 2 25", "expectedOutput": "5 25 25 -1" },
+      { "input": "4\n13 7 6 12", "expectedOutput": "-1 12 12 -1" },
+      { "input": "3\n3 2 1", "expectedOutput": "-1 -1 -1" },
+      { "input": "3\n1 2 3", "expectedOutput": "2 3 -1" },
+      { "input": "1\n9", "expectedOutput": "-1" }
+    ]
+  },
+  {
+    "id": "merge-intervals",
+    "title": "Merge Overlapping Intervals",
+    "category": "Data Structures & Algorithms",
+    "topic": "Sorting",
+    "difficulty": "Medium",
+    "companies": ["Google", "Meta", "Uber"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given n intervals [start, end], merge all overlapping intervals (including touching endpoints) and print the merged intervals sorted by start.",
+    "inputFormat": "Line 1: n. Next n lines: two integers start and end.",
+    "outputFormat": "Print each merged interval as 'start end' on its own line.",
+    "constraints": "1 <= n <= 10^4",
+    "hints": [
+      "Sort intervals by start time ascending.",
+      "Compare each interval's start with the last merged interval's end."
+    ],
+    "relatedIds": ["activity-selection"],
+    "cases": [
+      { "input": "4\n1 3\n2 6\n8 10\n15 18", "expectedOutput": "1 6\n8 10\n15 18" },
+      { "input": "2\n1 4\n4 5", "expectedOutput": "1 5" },
+      { "input": "3\n6 8\n1 9\n2 4", "expectedOutput": "1 9" },
+      { "input": "1\n5 5", "expectedOutput": "5 5" },
+      { "input": "3\n1 2\n3 4\n5 6", "expectedOutput": "1 2\n3 4\n5 6" }
+    ]
+  },
+  {
+    "id": "koko-eating-bananas",
+    "title": "Minimum Rate Binary Search",
+    "category": "Data Structures & Algorithms",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "companies": ["Google", "Airbnb"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "You have n task piles of sizes p[i] and h total hours. Each hour you process up to k units from one pile (if pile < k, you finish it and wait until next hour). Find the minimum integer speed k >= 1 to finish all piles within h hours.",
+    "inputFormat": "Line 1: n and h. Line 2: n positive integers.",
+    "outputFormat": "Print the minimum valid integer k.",
+    "constraints": "1 <= n <= h <= 10^5, 1 <= p[i] <= 10^9",
+    "hints": [
+      "Binary search on the answer k in [1, max(p)].",
+      "Total hours for speed k is sum(ceil(p[i] / k)) = sum((p[i] + k - 1) // k)."
+    ],
+    "relatedIds": ["binary-search"],
+    "cases": [
+      { "input": "4 8\n3 6 7 11", "expectedOutput": "4" },
+      { "input": "5 5\n30 11 23 4 20", "expectedOutput": "30" },
+      { "input": "5 6\n30 11 23 4 20", "expectedOutput": "23" },
+      { "input": "1 10\n10", "expectedOutput": "1" },
+      { "input": "3 4\n5 5 5", "expectedOutput": "5" }
+    ]
+  },
+  {
+    "id": "kth-largest-heap",
+    "title": "Kth Largest Element",
+    "category": "Data Structures & Algorithms",
+    "topic": "Heaps",
+    "difficulty": "Medium",
+    "companies": ["Meta", "Amazon", "LinkedIn"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given an integer array of size n and an integer k (1 <= k <= n), find the kth largest element in the array (not kth distinct).",
+    "inputFormat": "Line 1: n and k. Line 2: n integers.",
+    "outputFormat": "Print the kth largest integer.",
+    "constraints": "1 <= k <= n <= 10^5",
+    "hints": [
+      "Maintain a min-heap of size k; the root is the kth largest element.",
+      "Sorting in O(n log n) is also clean and passes for n <= 10^5."
+    ],
+    "relatedIds": ["largest-element"],
+    "cases": [
+      { "input": "6 2\n3 2 1 5 6 4", "expectedOutput": "5" },
+      { "input": "9 4\n3 2 3 1 2 4 5 5 6", "expectedOutput": "4" },
+      { "input": "1 1\n42", "expectedOutput": "42" },
+      { "input": "4 4\n10 20 30 40", "expectedOutput": "10" },
+      { "input": "5 1\n-5 -1 -9 -2 -7", "expectedOutput": "-1" }
+    ]
+  },
+  {
+    "id": "bst-validate",
+    "title": "Validate Binary Search Tree",
+    "category": "Data Structures & Algorithms",
+    "topic": "Trees & BST",
+    "difficulty": "Medium",
+    "companies": ["Amazon", "Microsoft", "Bloomberg"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given n space-separated tokens describing a binary tree in level-order ('null' represents an absent node), print YES if it is a valid strict Binary Search Tree, otherwise NO.",
+    "inputFormat": "Line 1: token count n. Line 2: n tokens (integers or 'null').",
+    "outputFormat": "Print YES or NO.",
+    "constraints": "1 <= n <= 10^4",
+    "hints": [
+      "Reconstruct the binary tree from level-order using a queue.",
+      "Validate recursively by passing valid (minBound, maxBound) ranges down to subtrees."
+    ],
+    "relatedIds": ["connected-components"],
+    "cases": [
+      { "input": "3\n2 1 3", "expectedOutput": "YES" },
+      { "input": "7\n5 1 4 null null 3 6", "expectedOutput": "NO" },
+      { "input": "7\n5 3 7 2 4 6 8", "expectedOutput": "YES" },
+      { "input": "1\n10", "expectedOutput": "YES" },
+      { "input": "7\n5 4 6 null null 3 7", "expectedOutput": "NO" }
+    ]
+  },
+  {
+    "id": "connected-components",
+    "title": "Connected Components",
+    "category": "Data Structures & Algorithms",
+    "topic": "Graphs & DSU",
+    "difficulty": "Medium",
+    "companies": ["Google", "Uber", "Atlassian"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read n and m, then m undirected edges with vertices numbered 1 through n. Print the number of connected components.",
+    "inputFormat": "Line 1: n and m. Next m lines: two integers u and v.",
+    "outputFormat": "Print the count of connected components.",
+    "constraints": "1 <= n <= 10^5, 0 <= m <= 2*10^5",
+    "hints": [
+      "Run BFS/DFS from each unvisited vertex, or use Disjoint Set Union (Union-Find)."
+    ],
+    "relatedIds": ["shortest-path-bfs"],
+    "cases": [
+      { "input": "5 2\n1 2\n3 4", "expectedOutput": "3" },
+      { "input": "3 0", "expectedOutput": "3" },
+      { "input": "3 2\n1 2\n2 3", "expectedOutput": "1" },
+      { "input": "4 3\n1 2\n2 3\n3 1", "expectedOutput": "2" },
+      { "input": "6 3\n1 2\n2 3\n5 6", "expectedOutput": "3" }
+    ]
+  },
+  {
+    "id": "shortest-path-bfs",
+    "title": "Shortest Unweighted Path (BFS)",
+    "category": "Data Structures & Algorithms",
+    "topic": "Graphs",
+    "difficulty": "Medium",
+    "companies": ["Amazon", "Microsoft"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given an unweighted undirected graph with n vertices (1..n), m edges, a source vertex src, and destination vertex dst, print the minimum number of edges from src to dst, or -1 if unreachable.",
+    "inputFormat": "Line 1: n m src dst. Next m lines: u v.",
+    "outputFormat": "Print shortest distance in edges, or -1.",
+    "constraints": "1 <= n <= 10^5, 0 <= m <= 2*10^5",
+    "hints": [
+      "Use Breadth-First Search (BFS) starting from src with a visited/distance array."
+    ],
+    "relatedIds": ["connected-components"],
+    "cases": [
+      { "input": "5 5 1 5\n1 2\n2 3\n1 4\n4 5\n3 5", "expectedOutput": "2" },
+      { "input": "4 2 1 4\n1 2\n3 4", "expectedOutput": "-1" },
+      { "input": "3 2 2 2\n1 2\n2 3", "expectedOutput": "0" },
+      { "input": "6 6 1 6\n1 2\n2 3\n3 4\n4 5\n5 6\n1 5", "expectedOutput": "2" },
+      { "input": "2 1 1 2\n1 2", "expectedOutput": "1" }
+    ]
+  },
+  {
+    "id": "activity-selection",
+    "title": "Maximum Non-Overlapping Activities",
+    "category": "Data Structures & Algorithms",
+    "topic": "Greedy Algorithms",
+    "difficulty": "Medium",
+    "companies": ["Flipkart", "Goldman Sachs"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given n activities with start and end times, find the maximum number of activities you can perform assuming an activity starting at prev.end is valid.",
+    "inputFormat": "Line 1: n. Next n lines: start end.",
+    "outputFormat": "Print the maximum count of compatible activities.",
+    "constraints": "1 <= n <= 10^5",
+    "hints": [
+      "Sort activities by end time ascending, then greedily pick each activity whose start >= lastEnd."
+    ],
+    "relatedIds": ["merge-intervals"],
+    "cases": [
+      { "input": "4\n1 2\n3 4\n0 6\n5 7", "expectedOutput": "3" },
+      { "input": "3\n1 10\n2 3\n4 5", "expectedOutput": "2" },
+      { "input": "3\n1 3\n3 5\n5 7", "expectedOutput": "3" },
+      { "input": "1\n2 8", "expectedOutput": "1" },
+      { "input": "3\n1 5\n1 5\n1 5", "expectedOutput": "1" }
+    ]
+  },
+  {
+    "id": "coin-change-min",
+    "title": "Minimum Coins for Target",
+    "category": "Data Structures & Algorithms",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "companies": ["Amazon", "Google", "Paytm"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read n and target, then n positive coin denominations (unlimited supply). Print the minimum number of coins required to make target, or -1 if impossible.",
+    "inputFormat": "Line 1: n and target. Line 2: n coin values.",
+    "outputFormat": "Print minimum coin count or -1.",
+    "constraints": "1 <= n <= 100, 0 <= target <= 10000",
+    "hints": [
+      "Use bottom-up DP: dp[x] = min(dp[x], 1 + dp[x - coin]) for every coin <= x."
+    ],
+    "relatedIds": ["knapsack-01", "longest-increasing-subseq"],
+    "cases": [
+      { "input": "3 11\n1 2 5", "expectedOutput": "3" },
+      { "input": "1 3\n2", "expectedOutput": "-1" },
+      { "input": "2 0\n2 3", "expectedOutput": "0" },
+      { "input": "2 8\n3 4", "expectedOutput": "2" },
+      { "input": "4 27\n1 5 10 25", "expectedOutput": "3" }
+    ]
+  },
+  {
+    "id": "longest-increasing-subseq",
+    "title": "Longest Increasing Subsequence",
+    "category": "Data Structures & Algorithms",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "companies": ["Microsoft", "Google", "Samsung"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read n followed by n integers. Print the length of the longest strictly increasing subsequence.",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "Print the length of the LIS.",
+    "constraints": "1 <= n <= 5000",
+    "hints": [
+      "O(n^2) DP: dp[i] = 1 + max(dp[j] for j < i with arr[j] < arr[i]), or O(n log n) with tails + binary search."
+    ],
+    "relatedIds": ["max-subarray-kadane", "edit-distance"],
+    "cases": [
+      { "input": "6\n10 9 2 5 3 7", "expectedOutput": "3" },
+      { "input": "4\n4 3 2 1", "expectedOutput": "1" },
+      { "input": "3\n2 2 2", "expectedOutput": "1" },
+      { "input": "5\n1 3 2 4 5", "expectedOutput": "4" },
+      { "input": "8\n10 9 2 5 3 7 101 18", "expectedOutput": "4" }
+    ]
+  },
+  {
+    "id": "knapsack-01",
+    "title": "0/1 Knapsack Maximum Value",
+    "category": "Data Structures & Algorithms",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "companies": ["Amazon", "Directi", "Oracle"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given n items each with a weight and value, and a knapsack of capacity W, print the maximum total value achievable without exceeding W (each item used at most once).",
+    "inputFormat": "Line 1: n and W. Next n lines: weight value.",
+    "outputFormat": "Print the maximum achievable value.",
+    "constraints": "1 <= n <= 200, 0 <= W <= 10000",
+    "hints": [
+      "Use 1D DP iterating capacity w from W down to weight[i]: dp[w] = max(dp[w], dp[w - weight[i]] + value[i])."
+    ],
+    "relatedIds": ["coin-change-min", "subsets-backtrack"],
+    "cases": [
+      { "input": "3 50\n10 60\n20 100\n30 120", "expectedOutput": "220" },
+      { "input": "4 7\n1 1\n3 4\n4 5\n5 7", "expectedOutput": "9" },
+      { "input": "2 3\n4 10\n5 20", "expectedOutput": "0" },
+      { "input": "3 4\n1 15\n3 20\n4 30", "expectedOutput": "35" },
+      { "input": "1 10\n5 50", "expectedOutput": "50" }
+    ]
+  },
+  {
+    "id": "edit-distance",
+    "title": "Edit Distance",
+    "category": "Data Structures & Algorithms",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "companies": ["Google", "Microsoft", "Atlassian"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read two non-empty lowercase words on separate lines. Print the minimum number of single-character insertions, deletions, or replacements required to transform the first into the second.",
+    "inputFormat": "Line 1: string word1. Line 2: string word2.",
+    "outputFormat": "Print the minimum edit distance.",
+    "constraints": "1 <= |word1|, |word2| <= 1000",
+    "hints": [
+      "Classic 2D DP where dp[i][j] is the edit distance between word1[0..i-1] and word2[0..j-1]."
+    ],
+    "relatedIds": ["longest-increasing-subseq"],
+    "cases": [
+      { "input": "horse\nros", "expectedOutput": "3" },
+      { "input": "a\na", "expectedOutput": "0" },
+      { "input": "abc\nyabd", "expectedOutput": "2" },
+      { "input": "kitten\nsitting", "expectedOutput": "3" },
+      { "input": "intention\nexecution", "expectedOutput": "5" }
+    ]
+  },
+  {
+    "id": "subsets-backtrack",
+    "title": "Count Subsets with Target Sum",
+    "category": "Data Structures & Algorithms",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "companies": ["Adobe", "Flipkart"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given n integers and a target sum S, count how many subsets of the array sum to S (the empty subset sums to 0).",
+    "inputFormat": "Line 1: n and S. Line 2: n integers.",
+    "outputFormat": "Print the number of matching subsets.",
+    "constraints": "1 <= n <= 20",
+    "hints": [
+      "Recursively explore taking or skipping each index i, incrementing count when i == n and runningSum == S."
+    ],
+    "relatedIds": ["knapsack-01"],
+    "cases": [
+      { "input": "4 5\n1 2 3 4", "expectedOutput": "2" },
+      { "input": "3 0\n1 2 3", "expectedOutput": "1" },
+      { "input": "3 3\n1 1 2", "expectedOutput": "2" },
+      { "input": "4 10\n2 3 5 8", "expectedOutput": "2" },
+      { "input": "2 100\n1 2", "expectedOutput": "0" }
+    ]
+  },
+  {
+    "id": "single-number-xor",
+    "title": "Unique Element via Bitwise XOR",
+    "category": "Data Structures & Algorithms",
+    "topic": "Bit Manipulation",
+    "difficulty": "Easy",
+    "companies": ["Amazon", "Cisco"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Every element in the array appears twice except for one element which appears once. Find and print that unique element in O(1) extra space.",
+    "inputFormat": "Line 1: odd integer n. Line 2: n integers.",
+    "outputFormat": "Print the single unique integer.",
+    "constraints": "1 <= n <= 10^5",
+    "hints": [
+      "XOR all elements together. Because x ^ x = 0 and x ^ 0 = x, pairs cancel out."
+    ],
+    "relatedIds": ["two-sum"],
+    "cases": [
+      { "input": "5\n4 1 2 1 2", "expectedOutput": "4" },
+      { "input": "3\n2 2 1", "expectedOutput": "1" },
+      { "input": "1\n99", "expectedOutput": "99" },
+      { "input": "5\n-3 7 -3 8 7", "expectedOutput": "8" },
+      { "input": "7\n10 20 30 10 20 30 55", "expectedOutput": "55" }
+    ]
+  },
+  {
+    "id": "trie-prefix-count",
+    "title": "Prefix Word Counter (Trie)",
+    "category": "Data Structures & Algorithms",
+    "topic": "Tries",
+    "difficulty": "Medium",
+    "companies": ["Google", "Microsoft"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given n dictionary words and q prefix queries, for each prefix print how many dictionary words start with that prefix.",
+    "inputFormat": "Line 1: n q. Next n lines: dictionary words. Next q lines: prefix strings.",
+    "outputFormat": "Print q lines, each with the matching count.",
+    "constraints": "1 <= n, q <= 10^4",
+    "hints": [
+      "Build a Trie where each node stores prefixCount, incrementing it along the path during insertion."
+    ],
+    "relatedIds": ["valid-anagram"],
+    "cases": [
+      { "input": "4 3\napple\napp\napricot\nbanana\napp\nap\ncat", "expectedOutput": "2\n3\n0" },
+      { "input": "3 2\ncode\ncoder\ncoding\ncod\ncode", "expectedOutput": "3\n2" },
+      { "input": "2 2\na\naa\na\naaa", "expectedOutput": "2\n0" },
+      { "input": "1 1\ntest\nt", "expectedOutput": "1" },
+      { "input": "3 1\nhello\nhelp\nworld\nhe", "expectedOutput": "2" }
+    ]
+  },
+  {
+    "id": "range-sum-segment",
+    "title": "Dynamic Range Sum Queries (Segment Tree)",
+    "category": "Data Structures & Algorithms",
+    "topic": "Segment Trees",
+    "difficulty": "Hard",
+    "companies": ["Google", "Codeforces Practice"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Maintain an array of n integers supporting point updates and range sum queries. Query '1 idx val' sets arr[idx] = val (0-based). Query '2 l r' prints the sum of arr[l..r] inclusive.",
+    "inputFormat": "Line 1: n q. Line 2: n integers. Next q lines: '1 idx val' or '2 l r'.",
+    "outputFormat": "For each type-2 query, print the range sum on a new line.",
+    "constraints": "1 <= n, q <= 10^5",
+    "hints": [
+      "Use a Segment Tree or Fenwick Tree (Binary Indexed Tree) for O(log n) updates and queries."
+    ],
+    "relatedIds": ["max-subarray-kadane"],
+    "cases": [
+      { "input": "5 4\n1 3 5 7 9\n2 1 3\n1 1 10\n2 1 3\n2 0 4", "expectedOutput": "15\n22\n32" },
+      { "input": "3 3\n2 4 6\n2 0 2\n1 2 0\n2 0 2", "expectedOutput": "12\n6" },
+      { "input": "1 3\n5\n2 0 0\n1 0 -3\n2 0 0", "expectedOutput": "5\n-3" },
+      { "input": "4 3\n0 0 0 0\n1 2 7\n1 0 3\n2 0 3", "expectedOutput": "10" },
+      { "input": "4 2\n10 20 30 40\n2 0 1\n2 2 3", "expectedOutput": "30\n70" }
+    ]
+  },
+  {
+    "id": "sql-high-earners",
+    "title": "SQL: High Earning Engineering Staff",
+    "category": "SQL & Databases",
+    "topic": "SQL",
+    "difficulty": "Easy",
+    "companies": ["Amazon", "TCS", "Deloitte"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Write a SQL query on table Employees(id, name, department, salary) to select name and salary of all employees in 'Engineering' earning strictly more than 75000, ordered by salary descending.",
+    "inputFormat": "Table: Employees(id INTEGER, name TEXT, department TEXT, salary INTEGER)",
+    "outputFormat": "Columns: name, salary (ordered by salary DESC, name ASC).",
+    "constraints": "Use SQLite syntax. Return only columns name, salary.",
+    "hints": [
+      "Filter using WHERE department = 'Engineering' AND salary > 75000.",
+      "Sort using ORDER BY salary DESC, name ASC."
+    ],
+    "relatedIds": ["sql-dept-avg", "sql-second-highest"],
+    "sqlSchema": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO Employees VALUES (1,'Aarav','Engineering',95000),(2,'Diya','Marketing',82000),(3,'Kabir','Engineering',72000),(4,'Meera','Engineering',88000);",
+    "cases": [
+      {
+        "setupSql": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER); INSERT INTO Employees VALUES (1,'Aarav','Engineering',95000),(2,'Diya','Marketing',82000),(3,'Kabir','Engineering',72000),(4,'Meera','Engineering',88000);",
+        "expectedOutput": "name | salary\nAarav | 95000\nMeera | 88000"
+      },
+      {
+        "setupSql": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER); INSERT INTO Employees VALUES (1,'Rohan','Engineering',75000),(2,'Zoya','Engineering',110000),(3,'Isha','Engineering',79000);",
+        "expectedOutput": "name | salary\nZoya | 110000\nIsha | 79000"
+      },
+      {
+        "setupSql": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER); INSERT INTO Employees VALUES (1,'Sam','HR',90000),(2,'Tara','Engineering',60000);",
+        "expectedOutput": "(0 rows)"
+      }
+    ]
+  },
+  {
+    "id": "sql-dept-avg",
+    "title": "SQL: Department Headcount & Average Salary",
+    "category": "SQL & Databases",
+    "topic": "SQL",
+    "difficulty": "Medium",
+    "companies": ["Flipkart", "Accenture"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Write a SQL query on Employees(id, name, department, salary) to report department, headcount (as staff_count), and rounded integer average salary (as avg_salary) for departments having at least 2 employees, ordered by avg_salary DESC.",
+    "inputFormat": "Table: Employees(id INTEGER, name TEXT, department TEXT, salary INTEGER)",
+    "outputFormat": "Columns: department, staff_count, avg_salary",
+    "constraints": "Use ROUND(AVG(salary)) or CAST(ROUND(AVG(salary)) AS INTEGER). Filter with HAVING COUNT(*) >= 2.",
+    "hints": [
+      "Group by department, use COUNT(*) AS staff_count and CAST(ROUND(AVG(salary)) AS INTEGER) AS avg_salary.",
+      "Filter groups using HAVING COUNT(*) >= 2."
+    ],
+    "relatedIds": ["sql-high-earners", "sql-top-per-dept"],
+    "sqlSchema": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO Employees VALUES (1,'A','Eng',100),(2,'B','Eng',80),(3,'C','Sales',60),(4,'D','HR',50),(5,'E','HR',70);",
+    "cases": [
+      {
+        "setupSql": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER); INSERT INTO Employees VALUES (1,'A','Eng',100),(2,'B','Eng',80),(3,'C','Sales',60),(4,'D','HR',50),(5,'E','HR',70);",
+        "expectedOutput": "department | staff_count | avg_salary\nEng | 2 | 90\nHR | 2 | 60"
+      },
+      {
+        "setupSql": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER); INSERT INTO Employees VALUES (1,'A','Data',120),(2,'B','Data',100),(3,'C','Data',80);",
+        "expectedOutput": "department | staff_count | avg_salary\nData | 3 | 100"
+      },
+      {
+        "setupSql": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER); INSERT INTO Employees VALUES (1,'A','Ops',50),(2,'B','QA',70);",
+        "expectedOutput": "(0 rows)"
+      }
+    ]
+  },
+  {
+    "id": "sql-customers-no-orders",
+    "title": "SQL: Customers Without Orders",
+    "category": "SQL & Databases",
+    "topic": "SQL",
+    "difficulty": "Easy",
+    "companies": ["Amazon", "Swiggy", "Zomato"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given tables Customers(id, name) and Orders(id, customerId), write a SQL query to find the names of all customers who have never placed an order, ordered by id ascending.",
+    "inputFormat": "Tables: Customers(id INTEGER, name TEXT), Orders(id INTEGER, customerId INTEGER)",
+    "outputFormat": "Column: name",
+    "constraints": "Order by Customers.id ASC.",
+    "hints": [
+      "Use a LEFT JOIN on Customers.id = Orders.customerId and filter WHERE Orders.id IS NULL."
+    ],
+    "relatedIds": ["sql-high-earners"],
+    "sqlSchema": "CREATE TABLE Customers (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE Orders (id INTEGER PRIMARY KEY, customerId INTEGER);\nINSERT INTO Customers VALUES (1,'Joe'),(2,'Henry'),(3,'Sam'),(4,'Max');\nINSERT INTO Orders VALUES (1,3),(2,1);",
+    "cases": [
+      {
+        "setupSql": "CREATE TABLE Customers (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE Orders (id INTEGER PRIMARY KEY, customerId INTEGER); INSERT INTO Customers VALUES (1,'Joe'),(2,'Henry'),(3,'Sam'),(4,'Max'); INSERT INTO Orders VALUES (1,3),(2,1);",
+        "expectedOutput": "name\nHenry\nMax"
+      },
+      {
+        "setupSql": "CREATE TABLE Customers (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE Orders (id INTEGER PRIMARY KEY, customerId INTEGER); INSERT INTO Customers VALUES (1,'Alice'),(2,'Bob'); INSERT INTO Orders VALUES (1,1),(2,2);",
+        "expectedOutput": "(0 rows)"
+      },
+      {
+        "setupSql": "CREATE TABLE Customers (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE Orders (id INTEGER PRIMARY KEY, customerId INTEGER); INSERT INTO Customers VALUES (1,'Neha'),(2,'Raj');",
+        "expectedOutput": "name\nNeha\nRaj"
+      }
+    ]
+  },
+  {
+    "id": "sql-second-highest",
+    "title": "SQL: Second Highest Distinct Salary",
+    "category": "SQL & Databases",
+    "topic": "SQL",
+    "difficulty": "Medium",
+    "companies": ["Oracle", "Microsoft", "Paytm"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given table Salaries(id, salary), write a SQL query to return the second highest distinct salary as SecondHighestSalary (or NULL if none exists).",
+    "inputFormat": "Table: Salaries(id INTEGER, salary INTEGER)",
+    "outputFormat": "Single row with column SecondHighestSalary.",
+    "constraints": "Must return 1 row even when there is no second highest salary (value NULL).",
+    "hints": [
+      "Wrap a scalar subquery: SELECT (SELECT DISTINCT salary FROM Salaries ORDER BY salary DESC LIMIT 1 OFFSET 1) AS SecondHighestSalary;"
+    ],
+    "relatedIds": ["sql-top-per-dept"],
+    "sqlSchema": "CREATE TABLE Salaries (id INTEGER PRIMARY KEY, salary INTEGER);\nINSERT INTO Salaries VALUES (1,100),(2,200),(3,300);",
+    "cases": [
+      {
+        "setupSql": "CREATE TABLE Salaries (id INTEGER PRIMARY KEY, salary INTEGER); INSERT INTO Salaries VALUES (1,100),(2,200),(3,300);",
+        "expectedOutput": "SecondHighestSalary\n200"
+      },
+      {
+        "setupSql": "CREATE TABLE Salaries (id INTEGER PRIMARY KEY, salary INTEGER); INSERT INTO Salaries VALUES (1,100);",
+        "expectedOutput": "SecondHighestSalary\nNULL"
+      },
+      {
+        "setupSql": "CREATE TABLE Salaries (id INTEGER PRIMARY KEY, salary INTEGER); INSERT INTO Salaries VALUES (1,500),(2,500),(3,400);",
+        "expectedOutput": "SecondHighestSalary\n400"
+      }
+    ]
+  },
+  {
+    "id": "sql-top-per-dept",
+    "title": "SQL: Highest Earner Per Department",
+    "category": "SQL & Databases",
+    "topic": "SQL",
+    "difficulty": "Hard",
+    "companies": ["Uber", "Amazon", "Salesforce"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given Employees(id, name, department, salary), find the employee(s) with the highest salary in each department. Output department, name, salary ordered by department ASC, name ASC.",
+    "inputFormat": "Table: Employees(id INTEGER, name TEXT, department TEXT, salary INTEGER)",
+    "outputFormat": "Columns: department, name, salary",
+    "constraints": "Include ties if two employees share the maximum salary in a department.",
+    "hints": [
+      "Use DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) or join against MAX(salary) per department."
+    ],
+    "relatedIds": ["sql-dept-avg", "sql-running-total"],
+    "sqlSchema": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO Employees VALUES (1,'Joe','IT',70000),(2,'Jim','IT',90000),(3,'Henry','Sales',80000),(4,'Sam','Sales',60000),(5,'Max','IT',90000);",
+    "cases": [
+      {
+        "setupSql": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER); INSERT INTO Employees VALUES (1,'Joe','IT',70000),(2,'Jim','IT',90000),(3,'Henry','Sales',80000),(4,'Sam','Sales',60000),(5,'Max','IT',90000);",
+        "expectedOutput": "department | name | salary\nIT | Jim | 90000\nIT | Max | 90000\nSales | Henry | 80000"
+      },
+      {
+        "setupSql": "CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER); INSERT INTO Employees VALUES (1,'Ana','HR',50000);",
+        "expectedOutput": "department | name | salary\nHR | Ana | 50000"
+      }
+    ]
+  },
+  {
+    "id": "sql-running-total",
+    "title": "SQL: Cumulative Revenue by Date",
+    "category": "SQL & Databases",
+    "topic": "SQL",
+    "difficulty": "Medium",
+    "companies": ["Stripe", "Razorpay", "Deloitte"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given Sales(sale_date, amount) with unique dates, write a SQL query to return sale_date, amount, and cumulative running_total ordered by sale_date ASC.",
+    "inputFormat": "Table: Sales(sale_date TEXT, amount INTEGER)",
+    "outputFormat": "Columns: sale_date, amount, running_total",
+    "constraints": "Order by sale_date ASC.",
+    "hints": [
+      "Use window function: SUM(amount) OVER (ORDER BY sale_date) AS running_total."
+    ],
+    "relatedIds": ["sql-top-per-dept"],
+    "sqlSchema": "CREATE TABLE Sales (sale_date TEXT PRIMARY KEY, amount INTEGER);\nINSERT INTO Sales VALUES ('2026-01-01',100),('2026-01-02',250),('2026-01-03',150);",
+    "cases": [
+      {
+        "setupSql": "CREATE TABLE Sales (sale_date TEXT PRIMARY KEY, amount INTEGER); INSERT INTO Sales VALUES ('2026-01-01',100),('2026-01-02',250),('2026-01-03',150);",
+        "expectedOutput": "sale_date | amount | running_total\n2026-01-01 | 100 | 100\n2026-01-02 | 250 | 350\n2026-01-03 | 150 | 500"
+      },
+      {
+        "setupSql": "CREATE TABLE Sales (sale_date TEXT PRIMARY KEY, amount INTEGER); INSERT INTO Sales VALUES ('2026-05-10',40),('2026-05-11',60);",
+        "expectedOutput": "sale_date | amount | running_total\n2026-05-10 | 40 | 40\n2026-05-11 | 60 | 100"
+      }
+    ]
+  },
+  {
+    "id": "matrix-spiral",
+    "title": "Spiral Matrix Traversal",
+    "category": "Company & Interview Patterns",
+    "topic": "Company-Oriented",
+    "difficulty": "Medium",
+    "companies": ["Microsoft", "Amazon", "Zoho"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Read dimensions r and c followed by an r x c integer matrix. Print all elements in clockwise spiral order separated by spaces.",
+    "inputFormat": "Line 1: r c. Next r lines: c space-separated integers.",
+    "outputFormat": "Print r*c integers in spiral order.",
+    "constraints": "1 <= r, c <= 200",
+    "hints": [
+      "Maintain four boundaries: top, bottom, left, right, shrinking each after traversing its edge."
+    ],
+    "relatedIds": ["rotate-array-k"],
+    "cases": [
+      { "input": "3 3\n1 2 3\n4 5 6\n7 8 9", "expectedOutput": "1 2 3 6 9 8 7 4 5" },
+      { "input": "2 4\n1 2 3 4\n5 6 7 8", "expectedOutput": "1 2 3 4 8 7 6 5" },
+      { "input": "1 3\n7 8 9", "expectedOutput": "7 8 9" },
+      { "input": "3 1\n1\n2\n3", "expectedOutput": "1 2 3" },
+      { "input": "2 2\n1 2\n3 4", "expectedOutput": "1 2 4 3" }
+    ]
+  },
+  {
+    "id": "subarray-sum-k",
+    "title": "Subarray Sum Equals K",
+    "category": "Company & Interview Patterns",
+    "topic": "Interview Patterns",
+    "difficulty": "Medium",
+    "companies": ["Meta", "Google", "Amazon"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given an integer array of length n and an integer k, return the total number of contiguous subarrays whose sum equals k.",
+    "inputFormat": "Line 1: n and k. Line 2: n integers.",
+    "outputFormat": "Print the count of subarrays with sum k.",
+    "constraints": "1 <= n <= 10^5",
+    "hints": [
+      "Use prefix sums with a hash map storing how many times each prefix sum has occurred so far (start with {0: 1})."
+    ],
+    "relatedIds": ["two-sum", "max-subarray-kadane"],
+    "cases": [
+      { "input": "3 2\n1 1 1", "expectedOutput": "2" },
+      { "input": "3 3\n1 2 3", "expectedOutput": "2" },
+      { "input": "4 0\n1 -1 1 -1", "expectedOutput": "4" },
+      { "input": "1 5\n5", "expectedOutput": "1" },
+      { "input": "5 5\n1 2 2 3 2", "expectedOutput": "3" }
+    ]
+  },
+  {
+    "id": "rate-limiter-window",
+    "title": "Sliding Window Rate Limiter",
+    "category": "Company & Interview Patterns",
+    "topic": "Queues & Design",
+    "difficulty": "Medium",
+    "companies": ["Atlassian", "Stripe", "Uber"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Simulate a sliding-window API rate limiter. Given n non-decreasing timestamps, a limit K, and window size W, allow a request at timestamp t if fewer than K previously ALLOWED requests occurred in [t - W + 1, t]. Print ALLOW or DENY for each request.",
+    "inputFormat": "Line 1: n K W. Line 2: n non-decreasing integer timestamps.",
+    "outputFormat": "Print n lines, each ALLOW or DENY.",
+    "constraints": "1 <= n <= 10^5, 1 <= K, W <= 10^6",
+    "hints": [
+      "Keep a queue of accepted timestamps. Pop timestamps strictly less than t - W + 1 from the front."
+    ],
+    "relatedIds": ["max-window-sum"],
+    "cases": [
+      { "input": "5 2 10\n1 2 3 11 12", "expectedOutput": "ALLOW\nALLOW\nDENY\nALLOW\nALLOW" },
+      { "input": "4 1 5\n1 3 5 6", "expectedOutput": "ALLOW\nDENY\nDENY\nALLOW" },
+      { "input": "3 3 1\n5 5 5", "expectedOutput": "ALLOW\nALLOW\nALLOW" },
+      { "input": "4 2 5\n1 1 1 6", "expectedOutput": "ALLOW\nALLOW\nDENY\nALLOW" }
+    ]
+  },
+  {
+    "id": "ap-gp-aptitude",
+    "title": "Series & Progression Solver",
+    "category": "Company & Interview Patterns",
+    "topic": "Programming Aptitude",
+    "difficulty": "Easy",
+    "companies": ["TCS NQT", "Infosys", "Wipro"],
+    "license": "CareerBridge Original (MIT)",
+    "description": "Given progression type ('AP' or 'GP'), first term a, common difference/ratio r, and n (1-indexed), print the nth term and the sum of the first n terms.",
+    "inputFormat": "A single line: TYPE a r n (where TYPE is AP or GP).",
+    "outputFormat": "Print two space-separated integers: nth_term sum_n.",
+    "constraints": "1 <= n <= 20, -100 <= a, r <= 100",
+    "hints": [
+      "For AP: nth = a + (n - 1) * r; sum = n * (a + nth) / 2.",
+      "For GP: iteratively multiply by r to avoid floating-point rounding."
+    ],
+    "relatedIds": ["gcd-lcm", "leap-digit-sum"],
+    "cases": [
+      { "input": "AP 2 3 5", "expectedOutput": "14 40" },
+      { "input": "GP 3 2 4", "expectedOutput": "24 45" },
+      { "input": "AP 10 -2 4", "expectedOutput": "4 28" },
+      { "input": "GP 5 1 6", "expectedOutput": "5 30" },
+      { "input": "AP 1 1 10", "expectedOutput": "10 55" }
+    ]
+  }
+]

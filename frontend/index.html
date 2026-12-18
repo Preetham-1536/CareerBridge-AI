@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Career Bridge</title>
+    <meta name="description" content="Career Bridge — Don't Just Find a Job. Build Your Career.">
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-dashboard">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html" class="is-active" aria-current="page">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="cb-dashboard-wrap">
+        <div id="dashboardPageNav"></div>
+        <!-- 1. WELCOME SECTION -->
+        <section class="cb-welcome-header" aria-labelledby="welcomeHeading">
+            <p class="cb-welcome-tagline">Don't Just Find a Job. Build Your Career.</p>
+            <h1 id="welcomeHeading">Welcome back</h1>
+            <p class="cb-welcome-sub" id="welcomeSub">Your next career milestone starts here.</p>
+        </section>
+
+        <!-- 2. PRIMARY SECTION: FIVE CATEGORIES ONLY -->
+        <section class="cb-section-block" aria-labelledby="workspaceHeading">
+            <h2 id="workspaceHeading" class="cb-section-title">Your Career Workspace</h2>
+            <div id="categoryGrid" class="cb-categories-grid"></div>
+        </section>
+
+        <!-- 3. SECONDARY SECTION: CONTINUE + PROGRESS OVERVIEW (REAL DATA ONLY) -->
+        <section class="cb-dashboard-split" aria-label="Activity and progress overview">
+            <div class="cb-panel">
+                <h2 class="cb-section-title">Continue Where You Left Off</h2>
+                <div id="continueContainer">
+                    <p class="insight-muted">No recent activity yet. Choose a category above to get started.</p>
+                </div>
+            </div>
+
+            <div class="cb-panel">
+                <h2 class="cb-section-title">Progress Overview</h2>
+                <div id="progressTrio" class="cb-progress-trio">
+                    <p class="insight-muted">Progress indicators appear here as you analyze your resume, solve problems, and complete roadmap steps.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Don't Just Find a Job. Build Your Career.</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.mountPageNav("#dashboardPageNav", null);
+            }
+            const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const icon = (name, size) => (window.CareerBridgeIcons ? window.CareerBridgeIcons.get(name, size) : "");
+
+            // Populate Welcome name only when authenticated user is present
+            try {
+                const loggedIn = localStorage.getItem("careerBridgeLoggedIn") === "true";
+                const rawUser = localStorage.getItem("careerBridgeCurrentUser");
+                if (loggedIn && rawUser) {
+                    const user = JSON.parse(rawUser);
+                    if (user && user.name) {
+                        const firstName = String(user.name).trim().split(/\s+/)[0];
+                        document.getElementById("welcomeHeading").textContent = "Welcome back, " + firstName;
+                    }
+                }
+            } catch {
+                // ignore
+            }
+
+            // Render ONLY the 5 primary categories
+            const grid = document.getElementById("categoryGrid");
+            const ia = window.CareerBridgeIA;
+            if (grid && ia) {
+                grid.innerHTML = ia.CATEGORY_ORDER.map(function (catId) {
+                    const cat = ia.CATEGORIES[catId];
+                    return `
+                        <a href="category.html?cat=${encodeURIComponent(cat.id)}" class="cb-category-entry">
+                            <div class="cb-cat-top">
+                                <span class="cb-cat-icon" aria-hidden="true">${icon(cat.icon, 20)}</span>
+                                <span class="cb-cat-arrow" aria-hidden="true">${icon("arrowRight", 18)}</span>
+                            </div>
+                            <div>
+                                <h2>${esc(cat.name)}</h2>
+                                <p>${esc(cat.shortDesc)}</p>
+                            </div>
+                        </a>
+                    `;
+                }).join("");
+            }
+
+            // Hydrate Continue Where You Left Off + max 3 Progress Indicators from real backend data
+            try {
+                const res = await (window.cbApiFetch ? window.cbApiFetch("/api/dashboard") : fetch("/api/dashboard"));
+                const json = await res.json();
+                if (!res.ok || !json.success || !json.data) return;
+                const d = json.data;
+
+                if (d.user?.name) {
+                    const first = String(d.user.name).trim().split(/\s+/)[0];
+                    document.getElementById("welcomeHeading").textContent = "Welcome back, " + first;
+                }
+
+                const continueItems = [];
+                if (d.hasResume) {
+                    continueItems.push({
+                        title: "View your latest resume analysis",
+                        sub: d.targetCareer ? "Target role: " + d.targetCareer : "Resume profile saved",
+                        href: "feature.html?feature=resume&cat=resume-profile"
+                    });
+                }
+                if (d.coding && (d.coding.recentProblems || []).length > 0) {
+                    const latestProb = d.coding.recentProblems[0];
+                    continueItems.push({
+                        title: "Resume coding practice",
+                        sub: latestProb.title + " (" + latestProb.difficulty + ")",
+                        href: "feature.html?feature=practice&cat=learning-practice&problem=" + encodeURIComponent(latestProb.id)
+                    });
+                }
+                if (d.roadmap && d.roadmap.nextSkill) {
+                    continueItems.push({
+                        title: "Continue your learning roadmap",
+                        sub: "Next skill: " + d.roadmap.nextSkill.skill,
+                        href: "feature.html?feature=nextskill&cat=learning-practice"
+                    });
+                }
+                if (d.interviewPrep && d.interviewPrep.sessionsCount > 0) {
+                    continueItems.push({
+                        title: "Continue interview preparation",
+                        sub: d.interviewPrep.sessionsCount + " practice response(s) evaluated",
+                        href: "feature.html?feature=interview&cat=interview-readiness"
+                    });
+                }
+
+                const contEl = document.getElementById("continueContainer");
+                if (contEl && continueItems.length > 0) {
+                    contEl.innerHTML = continueItems.slice(0, 3).map((item) => `
+                        <a href="${item.href}" class="cb-continue-row">
+                            <div>
+                                <strong>${esc(item.title)}</strong>
+                                <small>${esc(item.sub)}</small>
+                            </div>
+                            <span aria-hidden="true">${icon("arrowRight", 16)}</span>
+                        </a>
+                    `).join("");
+                }
+
+                // Max 3 Progress Indicators using real data only
+                const trioEl = document.getElementById("progressTrio");
+                const indicators = [];
+
+                if (d.roadmap && d.roadmap.totalSteps > 0) {
+                    const learnPct = Math.round((d.roadmap.completedSteps / d.roadmap.totalSteps) * 100);
+                    indicators.push({
+                        label: "Learning progress",
+                        value: d.roadmap.completedSteps + " / " + d.roadmap.totalSteps + " milestones",
+                        pct: learnPct
+                    });
+                }
+                if (d.coding && d.coding.totalProblems > 0 && d.coding.attemptedCount > 0) {
+                    const codePct = Math.round((d.coding.solvedCount / d.coding.totalProblems) * 100);
+                    indicators.push({
+                        label: "Problems solved",
+                        value: d.coding.solvedCount + " / " + d.coding.totalProblems,
+                        pct: codePct
+                    });
+                }
+                const resumeVal = d.atsCompatibility !== null && d.atsCompatibility !== undefined
+                    ? d.atsCompatibility
+                    : d.resumeHealth;
+                if (resumeVal !== null && resumeVal !== undefined) {
+                    indicators.push({
+                        label: "Resume readiness",
+                        value: resumeVal + "%",
+                        pct: resumeVal
+                    });
+                }
+
+                if (trioEl && indicators.length > 0) {
+                    trioEl.innerHTML = indicators.slice(0, 3).map((ind) => `
+                        <div class="cb-trio-item">
+                            <div class="cb-trio-head">
+                                <span>${esc(ind.label)}</span>
+                                <strong>${esc(ind.value)}</strong>
+                            </div>
+                            <div class="score-bar" role="progressbar" aria-valuenow="${ind.pct}" aria-valuemin="0" aria-valuemax="100">
+                                <span class="score-bar-fill" style="transform:scaleX(${(ind.pct / 100).toFixed(4)})"></span>
+                            </div>
+                        </div>
+                    `).join("");
+                }
+            } catch {
+                // keep clean empty states
+            }
+        });
+    </script>
+</body>
+</html>

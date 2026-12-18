@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-auth">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="auth-page">
+        <div class="auth-shell">
+            <div id="authPageNav" class="cb-page-nav" style="margin-bottom:14px;"></div>
+
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo-icon" aria-hidden="true">CB</div>
+                    <h1>Sign in to Career Bridge</h1>
+                    <p>Sign in to continue to your career workspace.</p>
+                </div>
+
+                <form id="loginForm" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="loginEmail">Email</label>
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            class="input"
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                            aria-describedby="loginEmailError"
+                            required
+                        >
+                        <p id="loginEmailError" class="field-error" role="alert"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrap">
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                class="input"
+                                autocomplete="current-password"
+                                placeholder="Enter your password"
+                                aria-describedby="loginPasswordError"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="toggleLoginPassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                <span data-icon="eye" data-icon-size="16" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <p id="loginPasswordError" class="field-error" role="alert"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="loginButton">
+                        Sign in
+                    </button>
+                </form>
+
+                <p id="loginMessage" class="auth-status" role="status" aria-live="polite"></p>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="signup.html">Create account</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Career guidance for students</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script>
+    "use strict";
+
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
+    const loginButton = document.getElementById("loginButton");
+    const toggleLoginPassword = document.getElementById("toggleLoginPassword");
+    const loginPasswordInput = document.getElementById("loginPassword");
+    const loginEmailInput = document.getElementById("loginEmail");
+    const loginEmailError = document.getElementById("loginEmailError");
+    const loginPasswordError = document.getElementById("loginPasswordError");
+
+    if (toggleLoginPassword && loginPasswordInput) {
+        toggleLoginPassword.addEventListener("click", function () {
+            const visible = loginPasswordInput.type === "text";
+            loginPasswordInput.type = visible ? "password" : "text";
+            toggleLoginPassword.setAttribute("aria-pressed", visible ? "false" : "true");
+            toggleLoginPassword.setAttribute("aria-label", visible ? "Show password" : "Hide password");
+            if (window.CareerBridgeIcons) {
+                toggleLoginPassword.innerHTML = window.CareerBridgeIcons.get(visible ? "eye" : "eyeOff", 16);
+            }
+        });
+    }
+
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const email = loginEmailInput.value.trim().toLowerCase();
+        const password = loginPasswordInput.value;
+
+        if (loginEmailError) loginEmailError.textContent = "";
+        if (loginPasswordError) loginPasswordError.textContent = "";
+        loginEmailInput.classList.remove("is-error");
+        loginPasswordInput.classList.remove("is-error");
+        loginMessage.textContent = "";
+        loginMessage.className = "auth-status";
+
+        let hasError = false;
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (loginEmailError) loginEmailError.textContent = "Enter a valid email address.";
+            loginEmailInput.classList.add("is-error");
+            hasError = true;
+        }
+        if (!password) {
+            if (loginPasswordError) loginPasswordError.textContent = "Enter your password.";
+            loginPasswordInput.classList.add("is-error");
+            hasError = true;
+        }
+        if (hasError) return;
+
+        loginButton.disabled = true;
+        loginButton.classList.add("is-loading");
+        loginButton.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Signing in...</span>';
+
+        try {
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (
+                !response.ok ||
+                !data.success ||
+                !data.token ||
+                !data.user
+            ) {
+                throw new Error(
+                    data.message || "Sign in failed. Please check your details and try again."
+                );
+            }
+
+            localStorage.setItem("careerBridgeAuthToken", data.token);
+            localStorage.setItem("careerBridgeLoggedIn", "true");
+            localStorage.setItem(
+                "careerBridgeCurrentUser",
+                JSON.stringify({
+                    id: data.user.id,
+                    name: data.user.name,
+                    email: data.user.email
+                })
+            );
+
+            localStorage.removeItem("careerBridgeUser");
+
+            loginMessage.className = "auth-status is-success";
+            loginMessage.textContent = "Signed in. Opening your workspace...";
+
+            const redirectParam = new URLSearchParams(window.location.search).get("redirect") || "";
+            const safeRedirect = /^[a-zA-Z0-9_-]+\.html([?#].*)?$/.test(redirectParam) ? redirectParam : "/";
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.replaceWith(safeRedirect);
+            } else {
+                window.location.replace(safeRedirect);
+            }
+
+        } catch (error) {
+            loginMessage.className = "auth-status is-error";
+            loginMessage.textContent =
+                error.message ||
+                "Unable to connect to the server. Please try again.";
+        } finally {
+            loginButton.disabled = false;
+            loginButton.classList.remove("is-loading");
+            loginButton.textContent = "Sign in";
+        }
+    });
+    </script>
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script src="motion.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.mountBackButton("#authPageNav");
+            }
+        });
+    </script>
+</body>
+</html>

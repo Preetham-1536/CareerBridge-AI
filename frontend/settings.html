@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-settings">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="settings-page">
+        <div class="settings-container">
+            <div id="settingsPageNav"></div>
+            <div class="settings-header">
+                <h1>Settings</h1>
+                <p>Manage your appearance, career preferences, notifications, and account.</p>
+            </div>
+
+            <div class="settings-layout">
+                <nav class="settings-nav" aria-label="Settings sections">
+                    <a href="#section-appearance" class="settings-nav-link is-active">Appearance</a>
+                    <a href="#section-career" class="settings-nav-link">Career</a>
+                    <a href="#section-notifications" class="settings-nav-link">Notifications</a>
+                    <a href="#section-account" class="settings-nav-link">Account</a>
+                </nav>
+
+                <div>
+                    <!-- APPEARANCE -->
+                    <section id="section-appearance" class="settings-card">
+                        <h2>Appearance</h2>
+                        <p class="settings-description">Choose how Career Bridge looks across all pages.</p>
+
+                        <div class="setting-row">
+                            <div>
+                                <h3>Theme</h3>
+                                <p>Use Light, Dark, or follow your device preference.</p>
+                            </div>
+
+                            <div>
+                                <input type="checkbox" id="darkMode" class="sr-only" aria-hidden="true" tabindex="-1">
+                                <div class="theme-segmented" role="group" aria-label="Theme preference">
+                                    <button type="button" class="theme-option" data-theme-choice="light">Light</button>
+                                    <button type="button" class="theme-option" data-theme-choice="dark">Dark</button>
+                                    <button type="button" class="theme-option" data-theme-choice="system">System</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CAREER -->
+                    <section id="section-career" class="settings-card">
+                        <h2>Career preferences</h2>
+                        <p class="settings-description">Select your default target role.</p>
+
+                        <div class="setting-field form-field">
+                            <label for="settingsCareer">Target career</label>
+                            <select id="settingsCareer" class="select">
+                                <option value="Software Developer">Software Developer</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Python Developer">Python Developer</option>
+                                <option value="Data Analyst">Data Analyst</option>
+                                <option value="AI / ML Engineer">AI / ML Engineer</option>
+                                <option value="Cloud Engineer">Cloud Engineer</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <!-- NOTIFICATIONS -->
+                    <section id="section-notifications" class="settings-card">
+                        <h2>Notifications</h2>
+                        <p class="settings-description">Control career alerts and learning reminders.</p>
+
+                        <div class="notification-permission-box">
+                            <div>
+                                <h3>Browser notifications</h3>
+                                <p>Allow Career Bridge to show career updates and learning reminders.</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm"
+                                id="enableNotificationsBtn"
+                                onclick="enableNotifications()"
+                            >
+                                Enable notifications
+                            </button>
+                        </div>
+
+                        <div class="setting-row">
+                            <div>
+                                <h3>Career updates</h3>
+                                <p>Receive updates about jobs and internships.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="careerNotifications" aria-label="Career updates" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div>
+                                <h3>Learning reminders</h3>
+                                <p>Receive reminders about your learning roadmap.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="learningNotifications" aria-label="Learning reminders" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="insight-note">
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm"
+                                onclick="sendTestNotification()"
+                            >
+                                Send test notification
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- ACCOUNT -->
+                    <section id="section-account" class="settings-card">
+                        <h2>Account</h2>
+                        <p class="settings-description">Manage your Career Bridge session.</p>
+
+                        <div class="setting-row">
+                            <div>
+                                <h3>Sign out</h3>
+                                <p>End your active session on this browser.</p>
+                            </div>
+                            <button
+                                type="button"
+                                class="btn btn-danger"
+                                onclick="openSignOutConfirm()"
+                            >
+                                <span data-icon="logout" data-icon-size="16" aria-hidden="true"></span>
+                                Sign out
+                            </button>
+                        </div>
+                    </section>
+
+                    <div id="settingsMessage" class="settings-message" role="status" aria-live="polite"></div>
+
+                    <div class="settings-actions mobile-sticky-bar">
+                        <button type="button" class="btn btn-secondary" data-cb-back-action>
+                            Back
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="saveSettings()">
+                            Save settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sign Out Confirmation Modal -->
+    <div class="modal" id="signOutModal" role="dialog" aria-modal="true" aria-labelledby="signOutModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="signOutModalTitle">Sign out of Career Bridge?</h2>
+                <button type="button" class="close-modal" onclick="closeSignOutConfirm()" aria-label="Close modal">
+                    <span data-icon="close" data-icon-size="18" aria-hidden="true"></span>
+                </button>
+            </div>
+            <p>You can sign back in anytime with your email and password.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeSignOutConfirm()">Cancel</button>
+                <button type="button" class="btn btn-danger" onclick="logoutFromSettings()">Confirm sign out</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Career guidance for students</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script>
+        /* LOGIN CHECK */
+        const savedUser = localStorage.getItem("careerBridgeCurrentUser");
+        if (!savedUser) {
+            try { sessionStorage.setItem("cb_nav_replace_flag", "1"); } catch {}
+            window.location.replace("login.html?redirect=" + encodeURIComponent("settings.html" + window.location.hash));
+        }
+        const user = JSON.parse(savedUser || "{}");
+
+        /* LOAD CAREER */
+        document.getElementById("settingsCareer").value = user.targetCareer || "Software Developer";
+
+        /* THEME CONTROLS (Light / Dark / System) */
+        const darkMode = document.getElementById("darkMode");
+        const themeButtons = document.querySelectorAll("[data-theme-choice]");
+
+        function syncThemeUI(pref) {
+            if (window.CareerBridgeTheme) {
+                window.CareerBridgeTheme.apply(pref, true);
+            } else {
+                const resolved = pref === "dark" ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", resolved);
+                localStorage.setItem("theme", pref);
+            }
+        }
+
+        const initialPref = (function () {
+            const p = localStorage.getItem("theme");
+            if (p) return p;
+            const old = localStorage.getItem("careerBridgeTheme");
+            if (old) return old;
+            const legacy = localStorage.getItem("careerBridgeDarkMode");
+            return legacy === "true" ? "dark" : legacy === "false" ? "light" : "dark";
+        })();
+
+        themeButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                syncThemeUI(btn.getAttribute("data-theme-choice"));
+            });
+        });
+
+        if (darkMode) {
+            darkMode.addEventListener("change", function () {
+                syncThemeUI(darkMode.checked ? "dark" : "light");
+            });
+        }
+
+        /* LOAD NOTIFICATIONS */
+        const savedSettings = JSON.parse(localStorage.getItem("careerBridgeSettings") || "{}");
+
+        if (savedSettings.careerNotifications !== undefined) {
+            document.getElementById("careerNotifications").checked = savedSettings.careerNotifications;
+        }
+        if (savedSettings.learningNotifications !== undefined) {
+            document.getElementById("learningNotifications").checked = savedSettings.learningNotifications;
+        }
+
+        function enableNotifications() {
+            const msg = document.getElementById("settingsMessage");
+            if (!("Notification" in window)) {
+                if (msg) msg.textContent = "Browser notifications are not supported on this device.";
+                return;
+            }
+            Notification.requestPermission().then(function (perm) {
+                if (msg) {
+                    msg.textContent = perm === "granted"
+                        ? "Browser notifications enabled."
+                        : "Notification permission was not granted.";
+                    msg.classList.toggle("success", perm === "granted");
+                }
+            });
+        }
+
+        function sendTestNotification() {
+            const msg = document.getElementById("settingsMessage");
+            if ("Notification" in window && Notification.permission === "granted") {
+                new Notification("Career Bridge", { body: "Notifications are active for your career reminders." });
+            } else if (msg) {
+                msg.textContent = "Enable browser notifications first to send a test notification.";
+                msg.classList.remove("success");
+            }
+        }
+
+        /* SAVE SETTINGS */
+        async function saveSettings() {
+            const targetCareer = document.getElementById("settingsCareer").value;
+            const settings = {
+                careerNotifications: document.getElementById("careerNotifications").checked,
+                learningNotifications: document.getElementById("learningNotifications").checked
+            };
+
+            localStorage.setItem("careerBridgeSettings", JSON.stringify(settings));
+            user.targetCareer = targetCareer;
+            localStorage.setItem("careerBridgeCurrentUser", JSON.stringify(user));
+
+            const token = localStorage.getItem("careerBridgeAuthToken");
+            if (token) {
+                try {
+                    await fetch("/api/profile", {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer " + token
+                        },
+                        body: JSON.stringify({ targetCareer, settings })
+                    });
+                } catch {
+                    // ignore offline errors
+                }
+            }
+
+            const message = document.getElementById("settingsMessage");
+            message.textContent = "Settings saved successfully.";
+            message.classList.add("success");
+        }
+
+        /* SIGN OUT CONFIRMATION */
+        function openSignOutConfirm() {
+            const modal = document.getElementById("signOutModal");
+            if (modal) {
+                modal.classList.add("active");
+                if (window.CareerBridgeNav) {
+                    window.CareerBridgeNav.pushSubState(
+                        "modal-signout",
+                        { modal: "signOutModal" },
+                        window.location.href,
+                        "Sign out confirmation"
+                    );
+                }
+                const cancelBtn = modal.querySelector("button.btn-secondary");
+                if (cancelBtn) cancelBtn.focus();
+            }
+        }
+
+        function closeSignOutConfirm(fromPop) {
+            const modal = document.getElementById("signOutModal");
+            if (!modal) return;
+            const wasOpen = modal.classList.contains("active");
+            modal.classList.remove("active");
+            if (!fromPop && wasOpen && window.CareerBridgeNav) {
+                const prev = window.CareerBridgeNav.getPreviousEntry();
+                const curUrl = window.CareerBridgeNav.canonicalUrl(window.location.href);
+                if (prev && prev.entry && prev.entry.url === curUrl) {
+                    window.CareerBridgeNav.back();
+                }
+            }
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeSignOutConfirm(false);
+        });
+
+        /* LOGOUT */
+        function logoutFromSettings() {
+            localStorage.removeItem("careerBridgeLoggedIn");
+            localStorage.removeItem("careerBridgeCurrentUser");
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.replaceWith("login.html");
+            } else {
+                window.location.replace("login.html");
+            }
+        }
+
+        const SETTINGS_SECTION_LABELS = {
+            "#section-appearance": "Appearance",
+            "#section-career": "Career Preferences",
+            "#section-notifications": "Notifications",
+            "#section-account": "Account"
+        };
+
+        function updateSettingsBreadcrumb(hash) {
+            if (!window.CareerBridgeNav) return;
+            const items = [
+                { label: "Dashboard", href: "index.html" },
+                { label: "Profile", href: "profile.html" }
+            ];
+            if (hash && SETTINGS_SECTION_LABELS[hash]) {
+                items.push({ label: "Settings", href: "settings.html" });
+                items.push({ label: SETTINGS_SECTION_LABELS[hash] });
+            } else {
+                items.push({ label: "Settings" });
+            }
+            window.CareerBridgeNav.mountPageNav("#settingsPageNav", items);
+        }
+
+        function applySettingsSection(hash, opts) {
+            const options = opts || {};
+            const targetHash = SETTINGS_SECTION_LABELS[hash] ? hash : "";
+            const activeHref = targetHash || "#section-appearance";
+
+            document.querySelectorAll(".settings-nav-link").forEach(function (l) {
+                l.classList.toggle("is-active", l.getAttribute("href") === activeHref);
+            });
+
+            if (targetHash) {
+                const sectionEl = document.querySelector(targetHash);
+                if (sectionEl) {
+                    sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            } else if (options.scrollToTop) {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            if (options.pushHistory && window.CareerBridgeNav) {
+                const label = SETTINGS_SECTION_LABELS[targetHash] || "Settings";
+                window.CareerBridgeNav.pushSubState(
+                    targetHash ? "settings-section" : null,
+                    targetHash ? { hash: targetHash } : null,
+                    targetHash ? "settings.html" + targetHash : "settings.html",
+                    label
+                );
+            }
+            updateSettingsBreadcrumb(targetHash);
+        }
+
+        /* Settings section active nav link highlight & sub-navigation */
+        document.querySelectorAll(".settings-nav-link").forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+                const hash = link.getAttribute("href");
+                applySettingsSection(hash, { pushHistory: true });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.CareerBridgeTheme) {
+                window.CareerBridgeTheme.apply(initialPref, false);
+            }
+            applySettingsSection(window.location.hash, { pushHistory: false });
+
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.onStateChange(function (evt) {
+                    const modal = document.getElementById("signOutModal");
+                    if (modal && evt.subKey !== "modal-signout" && modal.classList.contains("active")) {
+                        closeSignOutConfirm(true);
+                    }
+                    if (evt.subKey === "settings-section" && evt.subData && evt.subData.hash) {
+                        applySettingsSection(evt.subData.hash, { pushHistory: false });
+                    } else if (evt.subKey === "hash" && evt.subData && evt.subData.hash) {
+                        applySettingsSection(evt.subData.hash, { pushHistory: false });
+                    } else {
+                        applySettingsSection(window.location.hash || "", { pushHistory: false, scrollToTop: !window.location.hash });
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script src="motion.js"></script>
+</body>
+</html>

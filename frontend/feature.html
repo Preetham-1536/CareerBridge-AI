@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workspace | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-workspace">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="feature-page">
+        <div id="featureBreadcrumb"></div>
+
+        <!-- RESUME ANALYSIS -->
+        <section id="resumeFeature" class="resume-feature" style="display:none;">
+            <div class="resume-header">
+                <h1>Resume analysis</h1>
+                <p>Upload your resume to review your skills, check ATS readiness, and find matching career paths. ATS is the software many companies use to filter resumes.</p>
+            </div>
+
+            <div class="resume-upload-box" id="resumeDropZone">
+                <div class="upload-icon" data-icon="upload" data-icon-size="24" aria-hidden="true"></div>
+
+                <h2>Upload your resume</h2>
+                <p>PDF or DOCX, up to 5 MB</p>
+
+                <label for="resumeFile" class="btn btn-secondary">
+                    <span data-icon="file" data-icon-size="16" aria-hidden="true"></span>
+                    Select file
+                </label>
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    hidden
+                >
+
+                <div class="selected-file-row" id="selectedFileRow">
+                    <span id="selectedFileCheck" class="hidden" aria-hidden="true">
+                        <svg class="file-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                    </span>
+                    <span id="selectedFileName" class="selected-file-name">No file selected</span>
+                    <button type="button" id="removeResumeFileBtn" class="file-remove-btn hidden" aria-label="Remove selected file">Remove</button>
+                </div>
+
+                <p id="fileValidationMsg" class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="career-selection">
+                <label for="targetCareer" class="career-label">Target career</label>
+                <p class="career-help">Choose a target role or let Career Bridge suggest a match from your resume.</p>
+
+                <select id="targetCareer" class="career-select">
+                    <option value="Auto Recommend">Automatically determine</option>
+
+                    <optgroup label="Computer &amp; IT">
+                        <option value="Software Developer">Software Developer</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Java Developer">Java Developer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="AI / ML Engineer">AI / ML Engineer</option>
+                        <option value="Cyber Security Engineer">Cyber Security Engineer</option>
+                        <option value="Cloud Engineer">Cloud Engineer</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                    </optgroup>
+
+                    <optgroup label="Electronics &amp; Electrical">
+                        <option value="Embedded Systems Engineer">Embedded Systems Engineer</option>
+                        <option value="VLSI Engineer">VLSI Engineer</option>
+                        <option value="Electronics Engineer">Electronics Engineer</option>
+                        <option value="Electrical Engineer">Electrical Engineer</option>
+                        <option value="IoT Engineer">IoT Engineer</option>
+                        <option value="Robotics Engineer">Robotics Engineer</option>
+                    </optgroup>
+
+                    <optgroup label="Mechanical &amp; Automobile">
+                        <option value="Mechanical Design Engineer">Mechanical Design Engineer</option>
+                        <option value="Production Engineer">Production Engineer</option>
+                        <option value="Automobile Engineer">Automobile Engineer</option>
+                        <option value="CAD Engineer">CAD Engineer</option>
+                        <option value="Quality Engineer">Quality Engineer</option>
+                    </optgroup>
+
+                    <optgroup label="Civil">
+                        <option value="Civil Engineer">Civil Engineer</option>
+                        <option value="Structural Engineer">Structural Engineer</option>
+                        <option value="Construction Engineer">Construction Engineer</option>
+                        <option value="Site Engineer">Site Engineer</option>
+                    </optgroup>
+
+                    <optgroup label="Agriculture">
+                        <option value="Agriculture Officer">Agriculture Officer</option>
+                        <option value="Agriculture Engineer">Agriculture Engineer</option>
+                        <option value="Agritech Specialist">Agritech Specialist</option>
+                        <option value="Agriculture Data Analyst">Agriculture Data Analyst</option>
+                        <option value="Agribusiness Specialist">Agribusiness Specialist</option>
+                    </optgroup>
+
+                    <optgroup label="Pharmacy">
+                        <option value="Pharmacist">Pharmacist</option>
+                        <option value="Pharmacovigilance">Pharmacovigilance</option>
+                        <option value="Quality Assurance - Pharma">Quality Assurance - Pharma</option>
+                        <option value="Quality Control - Pharma">Quality Control - Pharma</option>
+                        <option value="Clinical Research">Clinical Research</option>
+                        <option value="Medical Representative">Medical Representative</option>
+                    </optgroup>
+
+                    <optgroup label="MBA &amp; Management">
+                        <option value="Business Analyst">Business Analyst</option>
+                        <option value="Financial Analyst">Financial Analyst</option>
+                        <option value="HR Specialist">HR Specialist</option>
+                        <option value="Marketing Specialist">Marketing Specialist</option>
+                        <option value="Operations Manager">Operations Manager</option>
+                        <option value="Supply Chain Analyst">Supply Chain Analyst</option>
+                        <option value="Product Manager">Product Manager</option>
+                    </optgroup>
+
+                    <optgroup label="MCA / BCA">
+                        <option value="Software Developer">Software Developer</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="Application Developer">Application Developer</option>
+                        <option value="Database Administrator">Database Administrator</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Cyber Security Analyst">Cyber Security Analyst</option>
+                    </optgroup>
+
+                    <optgroup label="Other Degrees">
+                        <option value="Accountant">Accountant</option>
+                        <option value="Digital Marketing Specialist">Digital Marketing Specialist</option>
+                        <option value="Content Specialist">Content Specialist</option>
+                        <option value="Research Assistant">Research Assistant</option>
+                        <option value="Government Jobs">Government Jobs</option>
+                    </optgroup>
+
+                    <optgroup label="Diploma">
+                        <option value="Diploma Technical Engineer">Diploma Technical Engineer</option>
+                        <option value="CAD Technician">CAD Technician</option>
+                        <option value="Electrical Technician">Electrical Technician</option>
+                        <option value="Electronics Technician">Electronics Technician</option>
+                        <option value="Mechanical Technician">Mechanical Technician</option>
+                        <option value="Civil Technician">Civil Technician</option>
+                    </optgroup>
+                </select>
+
+                <div class="workspace-submit-row mobile-sticky-bar">
+                    <button type="button" id="analyzeResumeBtn" class="btn btn-primary" onclick="analyzeResume()">
+                        Analyze my resume
+                    </button>
+                </div>
+            </div>
+
+            <div id="resumeResult" class="resume-result" aria-live="polite"></div>
+        </section>
+
+        <!-- OTHER FEATURES -->
+        <section id="otherFeature" class="feature-workspace is-hidden">
+            <div id="otherContent" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Career guidance for students</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script>
+        function goHome() {
+            window.location.href = "index.html";
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const activeFeature = urlParams.get("feature") || "resume";
+            const requestedCat = urlParams.get("cat") || "";
+            if (window.CareerBridgeIA) {
+                const cat = window.CareerBridgeIA.resolveCategoryForFeature(activeFeature, requestedCat);
+                const label = window.CareerBridgeIA.FEATURE_LABELS[activeFeature] || "Workspace";
+                document.title = label + " | Career Bridge";
+
+                window.cbUpdateFeatureBreadcrumb = function (extraItems) {
+                    const bc = document.getElementById("featureBreadcrumb");
+                    if (!bc) return;
+                    const baseHref = "feature.html?feature=" + encodeURIComponent(activeFeature) + "&cat=" + encodeURIComponent(cat.id);
+                    const items = [
+                        { label: "Dashboard", href: "index.html" },
+                        { label: cat.name, href: "category.html?cat=" + encodeURIComponent(cat.id) }
+                    ];
+                    if (Array.isArray(extraItems) && extraItems.length) {
+                        items.push({ label: label, href: baseHref });
+                        extraItems.forEach(function (it) { items.push(it); });
+                    } else {
+                        items.push({ label: label });
+                    }
+                    if (window.CareerBridgeNav) {
+                        window.CareerBridgeNav.mountPageNav(bc, items);
+                    } else {
+                        bc.innerHTML = window.CareerBridgeIA.renderBreadcrumb(items);
+                    }
+                };
+
+                window.cbUpdateFeatureBreadcrumb([]);
+            }
+
+            const fileInput = document.getElementById("resumeFile");
+            const fileName = document.getElementById("selectedFileName");
+            const fileRow = document.getElementById("selectedFileRow");
+            const fileCheck = document.getElementById("selectedFileCheck");
+            const removeBtn = document.getElementById("removeResumeFileBtn");
+            const dropZone = document.getElementById("resumeDropZone");
+            const validationMsg = document.getElementById("fileValidationMsg");
+
+            function updateSelectedFileUI() {
+                if (!fileInput || !fileName) return;
+                if (validationMsg) validationMsg.textContent = "";
+
+                if (fileInput.files && fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const lower = file.name.toLowerCase();
+                    if (!lower.endsWith(".pdf") && !lower.endsWith(".docx")) {
+                        if (validationMsg) validationMsg.textContent = "Unsupported format. Please select a PDF or DOCX file.";
+                    } else if (file.size > 5 * 1024 * 1024) {
+                        if (validationMsg) validationMsg.textContent = "File exceeds 5 MB. Smaller files analyze faster.";
+                    }
+                    fileName.textContent = file.name;
+                    if (fileRow) fileRow.classList.add("has-file");
+                    if (fileCheck) fileCheck.classList.remove("hidden");
+                    if (removeBtn) removeBtn.classList.remove("hidden");
+                } else {
+                    fileName.textContent = "No file selected";
+                    if (fileRow) fileRow.classList.remove("has-file");
+                    if (fileCheck) fileCheck.classList.add("hidden");
+                    if (removeBtn) removeBtn.classList.add("hidden");
+                }
+            }
+
+            if (fileInput) {
+                fileInput.addEventListener("change", updateSelectedFileUI);
+            }
+
+            if (removeBtn && fileInput) {
+                removeBtn.addEventListener("click", function () {
+                    fileInput.value = "";
+                    updateSelectedFileUI();
+                });
+            }
+
+            if (dropZone && fileInput) {
+                ["dragenter", "dragover"].forEach(function (evt) {
+                    dropZone.addEventListener(evt, function (e) {
+                        e.preventDefault();
+                        dropZone.classList.add("is-dragover");
+                    });
+                });
+                ["dragleave", "drop"].forEach(function (evt) {
+                    dropZone.addEventListener(evt, function (e) {
+                        e.preventDefault();
+                        dropZone.classList.remove("is-dragover");
+                    });
+                });
+                dropZone.addEventListener("drop", function (e) {
+                    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                        fileInput.files = e.dataTransfer.files;
+                        updateSelectedFileUI();
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script src="modules/coding-arena.js"></script>
+    <script src="modules/resume-suite.js"></script>
+    <script src="modules/career-suite.js"></script>
+    <script src="feature.js"></script>
+    <script src="motion.js"></script>
+</body>
+</html>

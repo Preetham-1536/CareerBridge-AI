@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.11",
+    "dotenv": "^18.0.8",
+    "mammoth": "^1.13.0",
+    "tesseract.js": "^7.0.0"
+  }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explore | Career Bridge</title>
+    <script>
+        (function () {
+            var pref = localStorage.getItem("theme");
+            if (!pref) {
+                var legacy = localStorage.getItem("careerBridgeTheme");
+                if (legacy) pref = legacy;
+                else {
+                    var oldDark = localStorage.getItem("careerBridgeDarkMode");
+                    pref = oldDark === "true" ? "dark" : oldDark === "false" ? "light" : "dark";
+                }
+            }
+            var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-explore">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <span class="logo-text">Career Bridge</span>
+            </a>
+
+            <nav id="primaryNav" class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="explore.html" class="is-active" aria-current="page">Explore</a>
+                <a href="progress.html">My Progress</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <span class="theme-toggle-option theme-toggle-sun" data-icon="sun" data-icon-size="16" aria-hidden="true"></span>
+                    <span class="theme-toggle-option theme-toggle-moon" data-icon="moon" data-icon-size="16" aria-hidden="true"></span>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openLogin()">Sign in</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openSignup()">Create account</button>
+                </div>
+                <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span data-icon="menu" data-icon-size="20" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="cb-page-wrap">
+        <div id="exploreBreadcrumb"></div>
+
+        <section class="cb-category-hero">
+            <h1>Explore Career Bridge</h1>
+            <p>Choose one of the five core areas below to open its focused tools and workspaces.</p>
+        </section>
+
+        <section id="exploreGrid" class="cb-categories-grid" aria-label="Five career categories"></section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">CB</span>
+                <div>
+                    <div class="footer-brand-name">Career Bridge</div>
+                    <div class="footer-tagline">Don't Just Find a Job. Build Your Career.</div>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 Career Bridge</p>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="icons.js"></script>
+    <script src="modules/spatial-bg.js"></script>
+    <script src="modules/navigation.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const icon = (name, size) => (window.CareerBridgeIcons ? window.CareerBridgeIcons.get(name, size) : "");
+            const ia = window.CareerBridgeIA;
+
+            if (window.CareerBridgeNav) {
+                window.CareerBridgeNav.mountPageNav("#exploreBreadcrumb", [
+                    { label: "Dashboard", href: "index.html" },
+                    { label: "Explore" }
+                ]);
+            } else {
+                document.getElementById("exploreBreadcrumb").innerHTML = ia.renderBreadcrumb([
+                    { label: "Dashboard", href: "index.html" },
+                    { label: "Explore" }
+                ]);
+            }
+
+            document.getElementById("exploreGrid").innerHTML = ia.CATEGORY_ORDER.map(function (catId) {
+                const cat = ia.CATEGORIES[catId];
+                return `
+                    <a href="category.html?cat=${encodeURIComponent(cat.id)}" class="cb-category-entry">
+                        <div class="cb-cat-top">
+                            <span class="cb-cat-icon" aria-hidden="true">${icon(cat.icon, 20)}</span>
+                            <span class="cb-cat-arrow" aria-hidden="true">${icon("arrowRight", 18)}</span>
+                        </div>
+                        <div>
+                            <h2>${esc(cat.name)}</h2>
+                            <p>${esc(cat.shortDesc)}</p>
+                        </div>
+                    </a>
+                `;
+            }).join("");
+        });
+    </script>
+</body>
+</html>
