@@ -91,6 +91,19 @@ function validateFileContent(extension, buffer) {
         return { ok: true };
     }
 
+    if (!Buffer.isBuffer(buffer) || !buffer.length) return { ok: false, status: 415, message: "Empty or invalid file." };
+    const hex = buffer.subarray(0, 16).toString("hex");
+    const checks = {
+".jpg": hex.startsWith("ffd8ff"),
+".jpeg": hex.startsWith("ffd8ff"),
+".png": hex.startsWith("89504e470d0a1a0a"),
+".webp": hex.startsWith("52494646") && hex.slice(16,24) === "57454250",
+".bmp": hex.startsWith("424d"),
+".tiff": /^(49492a00|4d4d002a)/.test(hex),
+".tif": /^(49492a00|4d4d002a)/.test(hex),
+".txt": !buffer.includes(0) && !buffer.toString("utf8").includes(String.fromCharCode(65533))
+    };
+    if (Object.hasOwn(checks, ext)) return checks[ext] ? { ok: true } : { ok: false, status: 415, message: "File content does not match its extension." };
     return { ok: false, status: 415, message: UNSUPPORTED_FORMAT_MESSAGE };
 }
 

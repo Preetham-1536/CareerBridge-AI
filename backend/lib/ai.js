@@ -80,7 +80,7 @@ async function askGemini(prompt, options = {}) {
                         },
                         signal: AbortSignal.timeout(timeoutMs),
                         body: JSON.stringify({
-                            contents: [{ parts: [{ text: prompt }] }],
+                            contents: [{ parts: [{ text: prompt }, ...(Array.isArray(options.attachments) ? options.attachments : [])] }],
                             generationConfig
                         })
                     }

@@ -72,7 +72,7 @@
                 <div class="upload-icon" data-icon="upload" data-icon-size="24" aria-hidden="true"></div>
 
                 <h2>Upload your resume</h2>
-                <p>PDF or DOCX, up to 5 MB</p>
+                <p>PDF, DOCX, JPG, PNG, WEBP, TIFF or TXT, up to 10 MB</p><p>Resume content and supported document images may be sent to Google Gemini for AI analysis. Upload only documents you have permission to share.</p>
 
                 <label for="resumeFile" class="btn btn-secondary">
                     <span data-icon="file" data-icon-size="16" aria-hidden="true"></span>
@@ -82,7 +82,7 @@
                 <input
                     type="file"
                     id="resumeFile"
-                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    accept=".pdf,.docx,.jpg,.jpeg,.png,.webp,.tif,.tiff,.txt"
                     hidden
                 >
 
@@ -280,10 +280,10 @@
                 if (fileInput.files && fileInput.files.length > 0) {
                     const file = fileInput.files[0];
                     const lower = file.name.toLowerCase();
-                    if (!lower.endsWith(".pdf") && !lower.endsWith(".docx")) {
-                        if (validationMsg) validationMsg.textContent = "Unsupported format. Please select a PDF or DOCX file.";
-                    } else if (file.size > 5 * 1024 * 1024) {
-                        if (validationMsg) validationMsg.textContent = "File exceeds 5 MB. Smaller files analyze faster.";
+                    if (![".pdf",".docx",".jpg",".jpeg",".png",".webp",".tif",".tiff",".txt"].some(ext => lower.endsWith(ext))) {
+                        if (validationMsg) validationMsg.textContent = "Unsupported format. Please select a supported resume file.";
+                    } else if (file.size > 10 * 1024 * 1024) {
+                        if (validationMsg) validationMsg.textContent = "File exceeds 10 MB. Smaller files analyze faster.";
                     }
                     fileName.textContent = file.name;
                     if (fileRow) fileRow.classList.add("has-file");

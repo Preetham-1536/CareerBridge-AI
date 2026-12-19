@@ -1,3 +1,4 @@
+let cbTemporaryResumePhoto = null;
 // =====================================================
 // CAREERBRIDGE - FEATURE PAGE
 // =====================================================
@@ -246,7 +247,7 @@ async function analyzeResume() {
         result.innerHTML = `
             <div class="error-box">
                 <h3>Resume required</h3>
-                <p>Select a PDF or DOCX resume before starting your analysis.</p>
+                <p>Select a supported resume file before starting your analysis.</p>
                 <button type="button" class="btn btn-secondary" onclick="scrollToResumeUpload()">Select a file</button>
             </div>
         `;
@@ -269,10 +270,7 @@ async function analyzeResume() {
     // CHECK SUPPORTED RESUME FORMATS
     // =================================================
 
-    const allowedExtensions = [
-        ".pdf",
-        ".docx"
-    ];
+    const allowedExtensions = [".pdf",".docx",".jpg",".jpeg",".png",".webp",".tif",".tiff",".txt"];
 
     const fileName = file.name.toLowerCase();
     const fileExtension = fileName.includes(".")
@@ -283,7 +281,7 @@ async function analyzeResume() {
         result.innerHTML = `
             <div class="error-box">
                 <h3>Unsupported file format</h3>
-                <p>Please upload a valid PDF or DOCX resume.</p>
+                <p>Please upload PDF, DOCX, JPG, JPEG, PNG, WEBP, TIFF or TXT.</p>
                 <button type="button" class="btn btn-secondary" onclick="scrollToResumeUpload()">Choose another file</button>
             </div>
         `;
@@ -463,6 +461,7 @@ console.log(
 // IMPORTANT:
 // Save profile for Cards 2–6
 
+cbTemporaryResumePhoto = data.resumePhoto || null;
 saveResumeProfile(data.data, targetCareer);
 
 // Display Card 1 result
@@ -1131,6 +1130,52 @@ function displayResumeAnalysis(data, opts = {}) {
         </div>
     `;
 
+        const visual = data.visualAnalysis;
+    if (visual) {
+        const section = document.createElement("div");
+        section.className = "analysis-section";
+        const heading = document.createElement("h3");
+        heading.textContent = "Resume Visual and Photo Analysis";
+        section.appendChild(heading);
+if (visual.photoPresent && typeof cbTemporaryResumePhoto === "string" && cbTemporaryResumePhoto.startsWith("data:image/jpeg;base64,")) {
+    const photo = document.createElement("img");
+    photo.src = cbTemporaryResumePhoto;
+    photo.alt = "Profile photo extracted from uploaded resume";
+    Object.assign(photo.style, {width:"140px",maxWidth:"100%",maxHeight:"180px",objectFit:"contain",borderRadius:"12px",display:"block",margin:"16px 0"});
+    section.appendChild(photo);
+    cbTemporaryResumePhoto = null;
+} else if (visual.photoPresent) {
+    const note = document.createElement("p");
+    note.textContent = "Photo detected, but image preview is unavailable.";
+    section.appendChild(note);
+}
+
+        const rows = [
+            ["Profile photo", visual.photoPresent ? "Detected" : "Not detected"],
+            ["Photo presentation", visual.photoPresent ? visual.photoAnalysis : "No photo detected"],
+            ["Resume layout", visual.layoutAnalysis],
+            ["Readability", visual.readabilityAnalysis],
+            ["ATS formatting", visual.atsVisualFeedback]
+        ];
+        rows.forEach(([label,value]) => {
+            const title = document.createElement("h4");
+            title.textContent = label;
+            const text = document.createElement("p");
+            text.textContent = value || "Not available";
+            section.append(title,text);
+        });
+        const list = document.createElement("ul");
+        list.className = "detail-list";
+        (Array.isArray(visual.visualSuggestions) ? visual.visualSuggestions : []).forEach(value => {
+            const li = document.createElement("li");
+            li.textContent = String(value);
+            list.appendChild(li);
+        });
+        section.appendChild(list);
+        const root = result.querySelector(".resume-analysis-result");
+        const actions = root?.querySelector(".insight-actions");
+        if (root) root.insertBefore(section, actions || null);
+    }
     result.style.display = "block";
 
     if (opts.pushHistory && window.CareerBridgeNav) {

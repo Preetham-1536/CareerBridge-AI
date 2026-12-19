@@ -167,7 +167,7 @@ const upload = multer({
         ).toLowerCase();
 
         const allowedExtensions = [
-            ".pdf", ".docx"
+            ".pdf", ".docx", ".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".txt"
         ];
 
         if (allowedExtensions.includes(fileExtension)) {
@@ -911,6 +911,7 @@ async function extractTextFromScannedPDF(buffer) {
 }
 
 async function extractResumeText(file) {
+    if (path.extname(file.originalname || "").toLowerCase() === ".txt") return cleanResumeText(file.buffer.toString("utf8"));
     const extension = path.extname(
         file.originalname || ""
     ).toLowerCase();
@@ -1348,7 +1349,17 @@ app.post(
             let resumeText = "";
 
             try {
-                resumeText = await extractResumeText(req.file);
+                try {
+    const vision = await require("./lib/resumeVision").analyzeResumeVision(req.file);
+    if (typeof vision?.resumeText === "string" && vision.resumeText.trim().length >= 50) {
+        resumeText = cleanResumeText(vision.resumeText);
+        req.resumeVision = vision;
+        console.log("Resume Vision extraction successful");
+    }
+} catch (visionError) {
+    console.warn("Resume Vision fallback active:", visionError.message);
+}
+if (!resumeText) resumeText = await extractResumeText(req.file);
             } catch (error) {
                 console.error("Resume text extraction failed:", error);
 
@@ -1579,6 +1590,19 @@ app.post(
             });
             profile.atsScore = atsSummary.atsScore;
             profile.atsSummary = atsSummary;
+if (req.resumeVision) {
+    const v = req.resumeVision;
+    profile.visualAnalysis = {
+        photoPresent: v.photoPresent === true,
+        photoAnalysis: String(v.photoAnalysis || "").slice(0,2000),
+        layoutAnalysis: String(v.layoutAnalysis || "").slice(0,2000),
+        readabilityAnalysis: String(v.readabilityAnalysis || "").slice(0,2000),
+        atsVisualFeedback: String(v.atsVisualFeedback || "").slice(0,2000),
+        visualSuggestions: Array.isArray(v.visualSuggestions) ? v.visualSuggestions.slice(0,10).map(x => String(x).slice(0,500)) : []
+    };
+} else {
+    profile.visualAnalysis = null;
+}
 
             // Persist user-scoped resume profile (Firestore + local fallback store)
             const ownerId = req.user?.id || "guest";
@@ -1618,13 +1642,23 @@ app.post(
                 "Resume analysis completed successfully."
             );
 
-            return res.json({
+            let resumePhoto = null;
+try {
+    if (req.resumeVision) {
+        resumePhoto = await require("./lib/resumePhoto").extractResumePhoto(req.file, req.resumeVision);
+    }
+} catch (photoError) {
+    console.warn("Resume photo extraction unavailable");
+}
+res.setHeader("Cache-Control", "no-store");
+return res.json({
 
                 success: true,
 
                 message:
                     "Resume analyzed successfully.",
 
+                resumePhoto: resumePhoto,
                 data: profile
             });
 
