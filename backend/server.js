@@ -77,6 +77,18 @@ const authLimiter = createRateLimiter({ windowMs: 60000, max: 20, message: "Too 
 // ============================================================
 
 app.use(securityHeaders);
+// CB_RENDER_CORS
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin === "https://preetham-1536.github.io") {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.vary("Origin");
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+        if (req.method === "OPTIONS") return res.sendStatus(204);
+    }
+    next();
+});
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(optionalAuth);
@@ -89,19 +101,13 @@ app.use(optionalAuth);
 async function connectFirebase() {
     try {
         const serviceAccountPath = path.join(__dirname, "firebase-service-account.json");
-        if (!require("fs").existsSync(serviceAccountPath)) {
-            console.log("Firebase service account file is missing.");
+        const serviceAccountText = process.env.FIREBASE_SERVICE_ACCOUNT_JSON || (require("fs").existsSync(serviceAccountPath) ? require("fs").readFileSync(serviceAccountPath, "utf8") : null);
+        if (!serviceAccountText) {
             firebaseReady = false;
             return;
         }
-        const serviceAccountText = require("fs").readFileSync(serviceAccountPath, "utf8");
         const storageBucketName = process.env.FIREBASE_STORAGE_BUCKET;
         const serviceAccount = JSON.parse(serviceAccountText);
-    if (!serviceAccountText) {
-  console.log("Firebase service account file is missing.");
-  firebaseReady = false;
-  return;
-}
 
         if (getApps().length === 0) {
   firebaseApp = initializeApp({
