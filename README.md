@@ -1,6 +1,5 @@
 
 
-<div align="center">
 
 
 
@@ -16,19 +15,12 @@
 
 
 
-!\[JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)
 
-!\[Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge\&logo=node.js\&logoColor=white)
 
-!\[Express.js](https://img.shields.io/badge/Express.js-REST\_API-000000?style=for-the-badge\&logo=express)
 
-!\[Firebase](https://img.shields.io/badge/Firebase-Cloud\_Database-FFCA28?style=for-the-badge\&logo=firebase\&logoColor=black)
 
-!\[Gemini](https://img.shields.io/badge/Google-Gemini\_AI-4285F4?style=for-the-badge\&logo=google\&logoColor=white)
 
-!\[GitHub Actions](https://img.shields.io/badge/GitHub\_Actions-CI%2FCD-2088FF?style=for-the-badge\&logo=githubactions\&logoColor=white)
 
-!\[Render](https://img.shields.io/badge/Render-Backend\_Deployment-46E3B7?style=for-the-badge\&logo=render\&logoColor=black)
 
 
 
@@ -40,7 +32,6 @@
 
 
 
-</div>
 
 
 
@@ -1828,11 +1819,9 @@ My technical interests include:
 
 
 
-\[!\[GitHub](https://img.shields.io/badge/GitHub-Preetham--1536-181717?style=for-the-badge\&logo=github)](https://github.com/Preetham-1536)
 
 
 
-\[!\[Portfolio Project](https://img.shields.io/badge/Live\_Project-CareerBridge\_AI-2563EB?style=for-the-badge)](https://preetham-1536.github.io/CareerBridge-AI/)
 
 
 
@@ -1860,7 +1849,6 @@ GitHub, and Render.
 
 
 
-<div align="center">
 
 
 
@@ -1886,7 +1874,6 @@ the live application and starring the repository.
 
 
 
-</div>
 
 
 
