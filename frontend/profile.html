@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="api-config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Profile | Career Bridge</title>
@@ -256,7 +257,7 @@
             const token = localStorage.getItem("careerBridgeAuthToken");
             if (!token) return;
             try {
-                const res = await fetch("/api/profile", { headers: { Authorization: "Bearer " + token } });
+                const res = await window.cbTransportFetch("/api/profile", { headers: { Authorization: "Bearer " + token } });
                 const json = await res.json();
                 if (res.ok && json.success && json.user) {
                     const merged = { ...user, ...json.user };
@@ -293,7 +294,7 @@
             const token = localStorage.getItem("careerBridgeAuthToken");
             if (token) {
                 try {
-                    const res = await fetch("/api/profile", {
+                    const res = await window.cbTransportFetch("/api/profile", {
                         method: "PUT",
                         headers: {
                             "Content-Type": "application/json",

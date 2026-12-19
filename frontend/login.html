@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="api-config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sign in | Career Bridge</title>
@@ -191,7 +192,7 @@
         loginButton.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Signing in...</span>';
 
         try {
-            const response = await fetch("/api/auth/login", {
+            const response = await window.cbTransportFetch("/api/auth/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

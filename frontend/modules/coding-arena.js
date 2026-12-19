@@ -15,7 +15,7 @@
             .replace(/'/g, "&#039;");
 
     const api = (url, opts) =>
-        typeof window.cbApiFetch === "function" ? window.cbApiFetch(url, opts) : fetch(url, opts);
+        typeof window.cbApiFetch === "function" ? window.cbApiFetch(url, opts) : window.cbTransportFetch(url, opts);
 
     const STARTERS = {
         python: "# Write your Python 3 solution here\nimport sys\n\ndef solve():\n    data = sys.stdin.read().strip()\n    # ...\n\nif __name__ == '__main__':\n    solve()\n",
@@ -55,10 +55,10 @@
         monacoLoader = new Promise((resolve, reject) => {
             if (window.monaco) return resolve(window.monaco);
             const script = document.createElement("script");
-            script.src = "/coding-monaco/loader.js";
+            script.src = "./coding-monaco/loader.js";
             script.onerror = reject;
             script.onload = () => {
-                window.require.config({ paths: { vs: "/coding-monaco" } });
+                window.require.config({ paths: { vs: "./coding-monaco" } });
                 window.require(["vs/editor/editor.main"], () => resolve(window.monaco), reject);
             };
             document.head.appendChild(script);

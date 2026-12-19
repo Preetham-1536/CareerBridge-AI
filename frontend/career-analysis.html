@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="api-config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Career plan | Career Bridge</title>
@@ -430,7 +431,7 @@
                 });
             }
             try {
-                const res = await (window.cbApiFetch ? window.cbApiFetch("/api/dashboard") : fetch("/api/dashboard"));
+                const res = await (window.cbApiFetch ? window.cbApiFetch("/api/dashboard") : window.cbTransportFetch("/api/dashboard"));
                 const json = await res.json();
                 if (!json.success || !json.data) return;
                 const d = json.data;

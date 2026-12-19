@@ -30,7 +30,7 @@ const feature = params.get("feature");
 
 
 function cbFetch(url, options) {
-    return typeof window.cbApiFetch === "function" ? window.cbApiFetch(url, options) : fetch(url, options);
+    return typeof window.cbApiFetch === "function" ? window.cbApiFetch(url, options) : window.cbTransportFetch(url, options);
 }
 
 // =====================================================
@@ -3319,7 +3319,7 @@ async function cxLoadCatalog() {
         catalog[role] = careerSkills[role].map(cxCanon);
     });
     try {
-        const response = await fetch("/api/career-requirements");
+        const response = await window.cbTransportFetch("/api/career-requirements");
         const data = await response.json();
         if (response.ok && data.success && data.data && data.data.careers) {
             Object.keys(data.data.careers).forEach(role => {
@@ -4044,7 +4044,7 @@ function cxBuildTruth(container, info, catalog) {
             form.append("resume", file);
             const savedTarget = saved && saved.targetCareer ? saved.targetCareer : "Auto Recommend";
             form.append("targetCareer", savedTarget);
-            const response = await fetch("/api/analyze-resume", { method: "POST", body: form });
+            const response = await window.cbTransportFetch("/api/analyze-resume", { method: "POST", body: form });
             const data = await response.json().catch(() => ({}));
             if (!response.ok || !data.success) {
                 throw new Error(data.message || `Server returned ${response.status}`);
@@ -4271,7 +4271,7 @@ async function cxAiQuestions(profile, target, button, catalog) {
         </div>
     `;
     try {
-        const response = await fetch("/api/interview-questions", {
+        const response = await window.cbTransportFetch("/api/interview-questions", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ profile: profile, targetCareer: role })

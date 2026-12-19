@@ -19,7 +19,7 @@
             .replace(/'/g, "&#039;");
 
     const api = (url, opts) =>
-        typeof window.cbApiFetch === "function" ? window.cbApiFetch(url, opts) : fetch(url, opts);
+        typeof window.cbApiFetch === "function" ? window.cbApiFetch(url, opts) : window.cbTransportFetch(url, opts);
 
     function getLocalProfile() {
         try {

@@ -8,7 +8,7 @@ window.cbApiFetch = function cbApiFetch(url, options = {}) {
     if (token && !headers.has("Authorization")) {
         headers.set("Authorization", "Bearer " + token);
     }
-    return fetch(url, { ...options, headers });
+    return window.cbTransportFetch(url, { ...options, headers });
 };
 
 function showLaunchQuoteSplash() {
